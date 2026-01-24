@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<!--    with this we can see this as a desktop site. -->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+    <title>Login - DWNS Fiber</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS Reset & Variables --- */
+        :root {
+            --bg-color: #000000;
+            --box-bg-color: #000000;
+            --input-bg-color: #121212;
+            --border-color: #363636;
+            --primary-blue: #0095f6;
+            --primary-blue-hover: #1877f2;
+            --text-white: #ffffff;
+            --text-gray: #a8a8a8;
+            --link-blue: #0095f6;
+            --error-red: #ff4757;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .login-box {
+            background-color: var(--box-bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .page-title {
+            color: var(--text-gray);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .brand-logo {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* --- UPDATED INPUT GROUP (Relative Positioning for Icon) --- */
+        .input-group {
+            margin-bottom: 12px;
+            position: relative; /* Essential for positioning the eye icon */
+        }
+
+        .input-group input {
+            width: 100%;
+            background-color: var(--input-bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 15px;
+            padding-right: 40px; /* Make room for the eye icon */
+            font-size: 14px;
+            color: var(--text-white);
+            outline: none;
+        }
+
+        .input-group input::placeholder { color: var(--text-gray); }
+        .input-group input:focus { border-color: var(--text-gray); }
+
+        /* --- NEW: Eye Icon Style --- */
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-gray);
+            cursor: pointer;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .toggle-password:hover { color: var(--text-white); }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-blue);
+            border: none;
+            border-radius: 8px;
+            color: var(--text-white);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.2s;
+        }
+        .login-btn:hover { background-color: var(--primary-blue-hover); }
+
+        .signup-box {
+            background-color: var(--box-bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+        .signup-box a { color: var(--link-blue); text-decoration: none; font-weight: 600; }
+
+        .footer { padding: 30px 20px; text-align: center; font-size: 12px; color: var(--text-gray); }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-bottom: 15px; }
+        .footer-links a { color: var(--text-gray); text-decoration: none; }
+        .footer-links a:hover { text-decoration: underline; }
+
+        .error-msg {
+            color: var(--error-red);
+            font-size: 13px;
+            margin-bottom: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<main>
+    <div class="login-box">
+        <h2 class="page-title">LOGIN</h2>
+
+        <div class="brand-logo">
+            <i class="fa-solid fa-wifi"></i> DWNS Fiber
+        </div>
+
+        <div id="errorDisplay" class="error-msg">
+            <i class="fa-solid fa-circle-exclamation"></i> Invalid Username or Password
+        </div>
+
+        <form action="/perform_login" method="POST">
+            <div class="input-group">
+                <input type="text" name="username" placeholder="Mobile Number (Username)" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="passwordInput" name="password" placeholder="Password" required>
+                <i class="fa-solid fa-eye toggle-password" id="togglePassword" onclick="togglePasswordVisibility()"></i>
+            </div>
+
+            <button type="submit" class="login-btn">Log In</button>
+        </form>
+
+    </div>
+
+    <div class="signup-box">
+        <p>Don't have an account? <a href="index.html#new-connection">Get a Connection</a></p>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Help</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Locations</a>
+        <a href="#">Contact</a>
+    </div>
+    <div class="copyright">
+        © 2026 DWNS Fiber. All rights reserved.
+    </div>
+</footer>
+
+<script>
+    // --- 1. Toggle Password Visibility Logic ---
+    function togglePasswordVisibility() {
+        const passwordInput = document.getElementById('passwordInput');
+        const toggleIcon = document.getElementById('togglePassword');
+
+        // Check current type
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text"; // Show password
+            toggleIcon.classList.remove('fa-eye');
+            toggleIcon.classList.add('fa-eye-slash'); // Change icon to 'crossed out eye'
+        } else {
+            passwordInput.type = "password"; // Hide password
+            toggleIcon.classList.remove('fa-eye-slash');
+            toggleIcon.classList.add('fa-eye'); // Change icon back to normal eye
+        }
+    }
+
+    // --- 2. Existing Error Handling Logic ---
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('error')) {
+        document.getElementById('errorDisplay').style.display = 'block';
+    }
+
+    if (urlParams.has('logout')) {
+         alert("You have been logged out.");
+    }
+</script>
+
+</body>
+</html>
