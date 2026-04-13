@@ -302,68 +302,77 @@
         }
     }
 
-    // --- 3. SUBMIT INQUIRY FUNCTION ---
-    async function submitInquiry() {
-        const name = document.getElementById('name').value.trim();
-        const mobile = document.getElementById('mobile').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const address = document.getElementById('address').value.trim();
-        const otp = document.getElementById('otpInput').value.trim();
+    // --- 3. SUBMIT INQUIRY FUNCTION (Updated to prevent duplicate submissions) ---
+async function submitInquiry() {
+    // 1. Find the button and check if it's already disabled
+    const submitBtn = document.querySelector('.submit-btn');
+    if (submitBtn.disabled) return;
 
-        // Check Empty Fields
-        if (!name || !mobile || !email || !address) {
-            alert("Please fill in all fields.");
-            return;
-        }
+    const name = document.getElementById('name').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const otp = document.getElementById('otpInput').value.trim();
 
-        // Check if OTP was entered
-        if (!otp) {
-            alert("Please enter the OTP sent to your email.");
-            return;
-        }
-
-        // Validate Mobile
-        const mobileRegex = /^[6-9]\d{9}$/;
-        if (!mobileRegex.test(mobile)) {
-            alert("❌ Invalid Mobile Number! Must contain 10 digits starting with 6-9.");
-            return;
-        }
-
-        // Prepare Data (Now including OTP)
-        const data = { name, mobile, email, address, otp };
-
-        try {
-            const response = await fetch('http://localhost:8080/api/public/submit-inquiry', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data)
-            });
-
-            if (response.ok) {
-                const resultText = await response.text(); // Get success message from backend
-                document.getElementById('statusMessage').innerText = "✔ " + resultText;
-                document.getElementById('statusMessage').style.display = 'block';
-                document.getElementById('errorMessage').style.display = 'none';
-
-                // Clear Form
-                document.getElementById('name').value = "";
-                document.getElementById('mobile').value = "";
-                document.getElementById('email').value = "";
-                document.getElementById('address').value = "";
-                document.getElementById('otpInput').value = "";
-                document.getElementById('otpSection').style.display = 'none';
-
-            } else {
-                const errorText = await response.text(); // Get specific error (e.g., "Invalid OTP")
-                document.getElementById('errorMessage').innerText = errorText || "❌ Submission Failed.";
-                document.getElementById('errorMessage').style.display = 'block';
-            }
-        } catch (error) {
-            console.error(error);
-            document.getElementById('errorMessage').innerText = "❌ Connection Failed.";
-            document.getElementById('errorMessage').style.display = 'block';
-        }
+    // 2. Initial Validation
+    if (!name || !mobile || !email || !address || !otp) {
+        alert("Please fill in all fields and enter the OTP.");
+        return;
     }
+
+    const mobileRegex = /^[6-9]\d{9}$/;
+    if (!mobileRegex.test(mobile)) {
+        alert("❌ Invalid Mobile Number! Must contain 10 digits starting with 6-9.");
+        return;
+    }
+
+    // 3. LOCK THE BUTTON immediately to prevent a second click
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = 'Submitting... <i class="fa-solid fa-spinner fa-spin"></i>';
+
+    const data = { name, mobile, email, address, otp };
+
+    try {
+        const response = await fetch('http://localhost:8080/api/public/submit-inquiry', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+
+        if (response.ok) {
+            const resultText = await response.text();
+            document.getElementById('statusMessage').innerText = "✔ " + resultText;
+            document.getElementById('statusMessage').style.display = 'block';
+            document.getElementById('errorMessage').style.display = 'none';
+
+            // 4. CLEAR FORM IMMEDIATELY
+            document.getElementById('name').value = "";
+            document.getElementById('mobile').value = "";
+            document.getElementById('email').value = "";
+            document.getElementById('address').value = "";
+            document.getElementById('otpInput').value = "";
+            document.getElementById('otpSection').style.display = 'none';
+
+            // Keep the button disabled to prevent re-submission of empty data
+        } else {
+            const errorText = await response.text();
+            document.getElementById('errorMessage').innerText = errorText || "❌ Submission Failed.";
+            document.getElementById('errorMessage').style.display = 'block';
+
+            // Re-enable button ONLY if the submission failed so user can try again
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Submit Request <i class="fa-solid fa-arrow-right"></i>';
+        }
+    } catch (error) {
+        console.error(error);
+        document.getElementById('errorMessage').innerText = "❌ Connection Failed.";
+        document.getElementById('errorMessage').style.display = 'block';
+
+        // Re-enable button on connection error
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Submit Request <i class="fa-solid fa-arrow-right"></i>';
+    }
+}
 </script>
 
 </body>

@@ -646,48 +646,72 @@
         form.style.display = form.style.display === 'none' ? 'block' : 'none';
     }
 
-    // --- 7. CREATE CUSTOMER ---
-    async function createCustomer() {
-        const data = {
-            name: document.getElementById('custName').value.trim(),
-            father: document.getElementById('custFather').value.trim(),
-            mobile: document.getElementById('custMobile').value.trim(),
-            aadhar: document.getElementById('custAadhar').value.trim(),
-            address: document.getElementById('custAddress').value.trim(),
-            plan: document.getElementById('custPlan').value
-        };
+    // --- 7. CREATE CUSTOMER (Updated to prevent duplicate popups) ---
+async function createCustomer() {
+    // 1. Find the button and disable it immediately to prevent double-clicks
+    const btn = event.target.closest('button');
+    if (btn) btn.disabled = true;
 
-        if(!data.name || !data.mobile) {
-            alert("Please fill in Name and Mobile Number.");
-            return;
-        }
+    const data = {
+        name: document.getElementById('custName').value.trim(),
+        father: document.getElementById('custFather').value.trim(),
+        mobile: document.getElementById('custMobile').value.trim(),
+        aadhar: document.getElementById('custAadhar').value.trim(),
+        address: document.getElementById('custAddress').value.trim(),
+        plan: document.getElementById('custPlan').value
+    };
 
-        const mobileRegex = /^[6-9]\d{9}$/;
-        if (!mobileRegex.test(data.mobile)) {
-            alert("❌ Invalid Mobile Number!\n\n• Must be exactly 10 digits.\n• Must start with 6, 7, 8, or 9.");
-            return;
-        }
-
-        try {
-            const response = await fetch('http://localhost:8080/api/admin/add-customer', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify(data)
-            });
-
-            if(response.ok) {
-                const res = await response.json();
-                alert("✅ SUCCESS!\nUser: " + res.username + "\nPass: " + res.generatedPassword);
-                document.getElementById('custName').value = "";
-                document.getElementById('custFather').value = "";
-                document.getElementById('custMobile').value = "";
-                document.getElementById('custAadhar').value = "";
-                document.getElementById('custAddress').value = "";
-            } else {
-                alert("❌ Failed: Mobile number likely exists.");
-            }
-        } catch(e) { console.error(e); }
+    // Basic Validation
+    if(!data.name || !data.mobile) {
+        alert("Please fill in Name and Mobile Number.");
+        if (btn) btn.disabled = false;
+        return;
     }
+
+    // Mobile Regex Validation
+    const mobileRegex = /^[6-9]\d{9}$/;
+    if (!mobileRegex.test(data.mobile)) {
+        alert("❌ Invalid Mobile Number!\n\n• Must be exactly 10 digits.\n• Must start with 6, 7, 8, or 9.");
+        if (btn) btn.disabled = false;
+        return;
+    }
+
+    try {
+        const response = await fetch('http://localhost:8080/api/admin/add-customer', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        });
+
+        if(response.ok) {
+            const res = await response.json();
+
+            // Show the success alert
+            alert("✅ SUCCESS!\nUser: " + res.username + "\nPass: " + res.generatedPassword);
+
+            // --- THE FIX: Clear inputs IMMEDIATELY so any accidental re-runs have no data ---
+            document.getElementById('custName').value = "";
+            document.getElementById('custFather').value = "";
+            document.getElementById('custMobile').value = "";
+            document.getElementById('custAadhar').value = "";
+            document.getElementById('custAddress').value = "";
+
+            // Refresh the table list automatically
+            if (typeof loadCustomers === 'function') loadCustomers();
+
+        } else {
+            // Handle specific error from backend (like "Customer already exists")
+            const errorMsg = await response.text();
+            alert("❌ Failed: " + (errorMsg || "Mobile number likely exists."));
+        }
+    } catch(e) {
+        console.error(e);
+        alert("❌ Connection Error: Could not reach the server.");
+    } finally {
+        // Always re-enable the button so you can add another customer later
+        if (btn) btn.disabled = false;
+    }
+}
 
     // --- 8. GLOBAL TRANSACTIONS (Sidebar) ---
     async function loadGlobalTransactions() {
