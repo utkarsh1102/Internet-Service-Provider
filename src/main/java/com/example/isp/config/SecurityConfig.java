@@ -23,31 +23,27 @@ public class SecurityConfig {
 
     @Autowired private CustomLoginSuccessHandler successHandler;
 
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .csrf(csrf -> csrf.disable())
-
                 .authorizeHttpRequests(auth -> auth
-                        // FIXED: Removed .html from these paths
-                        .requestMatchers("/", "/index", "/login", "/css/**", "/js/**", "/images/**", "/api/public/**").permitAll()
-                        .requestMatchers("/admin", "/api/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/customer", "/api/customer/**").hasRole("CUSTOMER")
+                        // The secret is permitting both the clean URL AND the physical file
+                        .requestMatchers("/", "/login", "/login.html", "/index", "/index.html", "/css/**", "/js/**", "/images/**", "/api/public/**").permitAll()
+                        .requestMatchers("/admin/**", "/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/customer/**", "/api/customer/**").hasRole("CUSTOMER")
                         .anyRequest().authenticated()
                 )
-
                 .formLogin(form -> form
-                        // FIXED: Removed .html from login page
-                        .loginPage("/login")
+                        .loginPage("/login") // Keep the clean URL here
                         .loginProcessingUrl("/perform_login")
                         .successHandler(successHandler)
                         .permitAll()
                 )
-
                 .logout(logout -> logout
                         .logoutUrl("/logout")
-                        // FIXED: Removed .html, sending back to root
                         .logoutSuccessUrl("/")
                         .permitAll()
                 );

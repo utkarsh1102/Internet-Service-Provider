@@ -20,11 +20,11 @@ public class CustomLoginSuccessHandler implements AuthenticationSuccessHandler {
         Set<String> roles = AuthorityUtils.authorityListToSet(authentication.getAuthorities());
 
         if (roles.contains("ROLE_ADMIN")) {
-            response.sendRedirect("/admin.html");   // Admin goes here
+            response.sendRedirect("/admin");   // Admin goes here
         } else if (roles.contains("ROLE_CUSTOMER")) {
-            response.sendRedirect("/customer.html"); // Customer goes here
+            response.sendRedirect("/customer"); // Customer goes here
         } else {
-            response.sendRedirect("/index.html");    // Fallback
+            response.sendRedirect("/index");    // Fallback
         }
     }
 }
