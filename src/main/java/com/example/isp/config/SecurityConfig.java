@@ -7,7 +7,7 @@ import org.springframework.security.authentication.dao.DaoAuthenticationProvider
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.core.userdetails.UserDetailsService; // Import the Interface
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -30,14 +30,16 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
 
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/index.html", "/login.html", "/css/**", "/js/**", "/images/**", "/api/public/**").permitAll()
-                        .requestMatchers("/admin.html", "/api/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/customer.html", "/api/customer/**").hasRole("CUSTOMER")
+                        // FIXED: Removed .html from these paths
+                        .requestMatchers("/", "/index", "/login", "/css/**", "/js/**", "/images/**", "/api/public/**").permitAll()
+                        .requestMatchers("/admin", "/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/customer", "/api/customer/**").hasRole("CUSTOMER")
                         .anyRequest().authenticated()
                 )
 
                 .formLogin(form -> form
-                        .loginPage("/login.html")
+                        // FIXED: Removed .html from login page
+                        .loginPage("/login")
                         .loginProcessingUrl("/perform_login")
                         .successHandler(successHandler)
                         .permitAll()
@@ -45,25 +47,19 @@ public class SecurityConfig {
 
                 .logout(logout -> logout
                         .logoutUrl("/logout")
-                        .logoutSuccessUrl("/index.html")
+                        // FIXED: Removed .html, sending back to root
+                        .logoutSuccessUrl("/")
                         .permitAll()
                 );
 
         return http.build();
     }
 
-    // --- FIX IS HERE: We inject UserDetailsService directly into the method ---
     @Bean
     public AuthenticationProvider authenticationProvider(UserDetailsService userDetailsService) {
-        // 1. Use the empty constructor (No arguments here)
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
-
-        // 2. Set the UserDetailsService using the setter
         provider.setUserDetailsService(userDetailsService);
-
-        // 3. Set the PasswordEncoder
         provider.setPasswordEncoder(passwordEncoder());
-
         return provider;
     }
 
