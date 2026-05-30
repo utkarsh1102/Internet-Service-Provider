@@ -1,4 +1,4 @@
-package com.example.isp.service;
+package com.example.isp.config;
 
 import com.example.isp.model.User;
 import com.example.isp.repository.UserRepository;
@@ -21,8 +21,8 @@ public class CustomUserDetailsService implements UserDetailsService {
         // Convert our DB User to Spring Security User
         return org.springframework.security.core.userdetails.User.builder()
                 .username(user.getUsername())
-                .password(user.getPassword()) // It's already encrypted in DB
-                .roles(user.getRole())        // "ADMIN" or "CUSTOMER"
+                .password(user.getPassword())
+                .authorities("ROLE_" + user.getRole()) // Explicitly map to ROLE_ADMIN
                 .build();
     }
 }
