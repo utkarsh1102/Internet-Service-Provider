@@ -299,7 +299,7 @@
                     <div class="detail-item"><span class="detail-label">Name</span><span class="detail-value" id="profileName">Loading...</span></div>
                     <div class="detail-item"><span class="detail-label">Father's Name</span><span class="detail-value" id="profileFather">Loading...</span></div>
                     <div class="detail-item"><span class="detail-label">Mobile Number</span><span class="detail-value" id="profileMobile">Loading...</span></div>
-                    <div class="detail-item"><span class="detail-label">Identification Security Index</span><span class="detail-value" id="profileAadhar">[Aadhaar Redacted]</span></div>
+                    <div class="detail-item"><span class="detail-label">Identification Security Index</span><span class="detail-value" id="profileAadhar">Loading...</span></div>
                     <div class="detail-item"><span class="detail-label">Address</span><span class="detail-value" id="profileAddress">Loading...</span></div>
                 </div>
                 <div class="photo-placeholder"><i class="fa-solid fa-camera"></i><span>Photo</span></div>
@@ -388,6 +388,7 @@
                 document.getElementById('profileFather').innerText = customer.fatherName || "N/A";
                 document.getElementById('profileMobile').innerText = customer.mobileNumber;
                 document.getElementById('profileAddress').innerText = customer.address || "N/A";
+                document.getElementById('profileAadhar').innerText = customer.aadharNumber || "N/A";
 
                 const planName = customer.currentPlan || "No Active Plan";
                 document.getElementById('profilePlan').innerText = planName;
