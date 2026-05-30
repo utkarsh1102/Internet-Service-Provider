@@ -278,7 +278,7 @@
         btn.disabled = true;
 
         try {
-            const response = await fetch('//api/public/send-otp', {
+            const response = await fetch('/api/public/send-otp', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email: email })
@@ -333,7 +333,7 @@ async function submitInquiry() {
     const data = { name, mobile, email, address, otp };
 
     try {
-        const response = await fetch('//api/public/submit-inquiry', {
+        const response = await fetch('/api/public/submit-inquiry', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data)

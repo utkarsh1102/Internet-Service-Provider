@@ -2,8 +2,6 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-<!--    with this we can see this as a desktopn site-->
-<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
     <title>Customer Panel - DWNS Fiber</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -104,163 +102,151 @@
         .history-table tr:last-child td { border-bottom: none; }
         .history-table tr:hover td { background-color: #222; transition: 0.2s; }
 
-       /* Status Badges */
-    .status-badge {
-            padding: 6px 16px;        /* Increased padding for button look */
-            border-radius: 50px;      /* 50px makes it fully rounded (Pill shape) */
+        /* Status Badges */
+        .status-badge {
+            padding: 6px 16px;
+            border-radius: 50px;
             font-size: 12px;
-            font-weight: 700;         /* Made text slightly bolder */
+            font-weight: 700;
             display: inline-block;
-            text-transform: uppercase; /* Optional: Looks cleaner */
+            text-transform: uppercase;
             letter-spacing: 0.5px;
-            border: 1px solid transparent; /* Adds definition */
+            border: 1px solid transparent;
         }
 
-    /* Green for Success */
-    .status-success {
-        color: #00c853;
-        background: rgba(0, 200, 83, 0.1);
-        border: 1px solid rgba(0, 200, 83, 0.2);
-    }
+        .status-success {
+            color: #00c853;
+            background: rgba(0, 200, 83, 0.1);
+            border: 1px solid rgba(0, 200, 83, 0.2);
+        }
 
-    /* Red for Failed */
-    .status-failed {
-        color: #ff4757;
-        background: rgba(255, 71, 87, 0.1);
-        border: 1px solid rgba(255, 71, 87, 0.2);
-    }
+        .status-failed {
+            color: #ff4757;
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.2);
+        }
 
-    /* YELLOW for Pending (Add this!) */
-    .status-pending {
-        color: #ffc107;
-        background: rgba(255, 193, 7, 0.1);
-        border: 1px solid rgba(255, 193, 7, 0.2);
-    }
+        .status-pending {
+            color: #ffc107;
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid rgba(255, 193, 7, 0.2);
+        }
 
-    /* --- i'm adding this ----- */
+        /* --- PREMIUM MENU TOGGLE (Header) --- */
+        .menu-toggle {
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-white);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 15px;
+            border: none;
+            background: transparent;
+            transition: 0.3s;
+            opacity: 0.8;
+        }
 
+        .menu-toggle:hover {
+            opacity: 1;
+            color: var(--primary-blue);
+        }
 
+        .menu-toggle i { font-size: 16px; }
 
+        /* --- LUXURY SIDEBAR OVERLAY --- */
+        .sidebar {
+            position: fixed;
+            left: -400px;
+            top: 0;
+            width: 350px;
+            height: 100%;
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid #222;
+            padding: 40px 50px;
+            z-index: 2000;
+            transition: left 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 10px 0 30px rgba(0,0,0,0.8);
+        }
 
+        .sidebar.active { left: 0; }
 
-/* --- 1. PREMIUM MENU TOGGLE (Header) --- */
-    .menu-toggle {
-        cursor: pointer;
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 2px; /* Spaced out letters like Luxury brands */
-        text-transform: uppercase;
-        color: var(--text-white);
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 10px 15px;
-        border: none; /* No Border */
-        background: transparent;
-        transition: 0.3s;
-        opacity: 0.8;
-    }
+        /* --- ELEGANT CLOSE BUTTON --- */
+        .close-sidebar-btn {
+            color: #666;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-bottom: 40px;
+            display: flex; align-items: center; gap: 10px;
+            transition: 0.3s;
+        }
+        .close-sidebar-btn:hover { color: white; }
+        .close-sidebar-btn i { font-size: 16px; }
 
-    .menu-toggle:hover {
-        opacity: 1;
-        color: var(--primary-blue);
-    }
+        /* --- TEXT-ONLY MENU LINKS --- */
+        .sidebar .menu-btn {
+            background: transparent !important;
+            border: none !important;
+            color: #888;
+            font-size: 16px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-align: left;
+            padding: 10px 0;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid transparent;
+        }
 
-    .menu-toggle i { font-size: 16px; }
+        .sidebar .menu-btn:hover,
+        .sidebar .menu-btn.active {
+            color: white;
+            padding-left: 10px;
+        }
 
-    /* --- 2. LUXURY SIDEBAR OVERLAY --- */
-    .sidebar {
-        position: fixed;
-        left: -400px; /* Hidden */
-        top: 0;
-        width: 350px; /* Wider for elegance */
-        height: 100%;
-        background: rgba(5, 5, 5, 0.95); /* Deep black, slight see-through */
-        backdrop-filter: blur(10px); /* Glass effect inside the menu */
-        border-right: 1px solid #222;
-        padding: 40px 50px; /* Big padding */
-        z-index: 2000;
-        transition: left 0.5s cubic-bezier(0.25, 1, 0.5, 1); /* Silk-smooth slide */
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        box-shadow: 10px 0 30px rgba(0,0,0,0.8);
-    }
+        .sidebar .menu-btn i { width: 25px; text-align: center; }
 
-    .sidebar.active { left: 0; }
+        /* --- LOGOUT BUTTON --- */
+        .sidebar .btn-logout {
+            margin-top: auto;
+            color: var(--danger-red) !important;
+            font-size: 14px;
+        }
+        .sidebar .btn-logout:hover { color: #ff6b6b !important; }
 
-    /* --- 3. ELEGANT CLOSE BUTTON --- */
-    .close-sidebar-btn {
-        color: #666;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        cursor: pointer;
-        margin-bottom: 40px; /* Separation from links */
-        display: flex; align-items: center; gap: 10px;
-        transition: 0.3s;
-    }
-    .close-sidebar-btn:hover { color: white; }
-    .close-sidebar-btn i { font-size: 16px; }
-
-    /* --- 4. TEXT-ONLY MENU LINKS (Like Rolls Royce) --- */
-    /* Overriding the old button style to look like text links */
-    .sidebar .menu-btn {
-        background: transparent !important;
-        border: none !important;
-        color: #888;
-        font-size: 16px;
-        font-weight: 400;
-        letter-spacing: 1px;
-        text-align: left;
-        padding: 10px 0; /* Vertical spacing */
-        cursor: pointer;
-        transition: 0.3s;
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        border-bottom: 1px solid transparent; /* For hover effect */
-    }
-
-    .sidebar .menu-btn:hover,
-    .sidebar .menu-btn.active {
-        color: white;
-        padding-left: 10px; /* Slight movement on hover */
-    }
-
-    .sidebar .menu-btn i { width: 25px; text-align: center; }
-
-    /* --- 5. LOGOUT BUTTON (Distinct) --- */
-    .sidebar .btn-logout {
-        margin-top: auto; /* Push to bottom */
-        color: var(--danger-red) !important;
-        font-size: 14px;
-    }
-    .sidebar .btn-logout:hover { color: #ff6b6b !important; }
-
-    /* --- 6. BACKDROP --- */
-    .overlay-backdrop {
-        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-        background: rgba(0,0,0,0.8); /* Darker fade */
-        backdrop-filter: blur(4px);   /* Blur the dashboard behind */
-        z-index: 1500;
-        display: none;
-        opacity: 0;
-        transition: opacity 0.4s ease;
-    }
-    .overlay-backdrop.active {
-        display: block;
-        opacity: 1;
-    }
-
+        /* --- BACKDROP --- */
+        .overlay-backdrop {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(4px);
+            z-index: 1500;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .overlay-backdrop.active {
+            display: block;
+            opacity: 1;
+        }
     </style>
 </head>
 <body>
 
 <header class="top-header">
     <div style="display: flex; align-items: center; gap: 30px;">
-
         <div class="menu-toggle" onclick="toggleSidebar()">
             <i class="fa-solid fa-bars-staggered"></i> MENU
         </div>
@@ -282,9 +268,7 @@
 <div class="overlay-backdrop" onclick="toggleSidebar()"></div>
 
 <div class="dashboard-container">
-
     <aside class="sidebar" id="mySidebar">
-
         <div class="close-sidebar-btn" onclick="toggleSidebar()">
             <i class="fa-solid fa-xmark"></i> CLOSE
         </div>
@@ -315,7 +299,7 @@
                     <div class="detail-item"><span class="detail-label">Name</span><span class="detail-value" id="profileName">Loading...</span></div>
                     <div class="detail-item"><span class="detail-label">Father's Name</span><span class="detail-value" id="profileFather">Loading...</span></div>
                     <div class="detail-item"><span class="detail-label">Mobile Number</span><span class="detail-value" id="profileMobile">Loading...</span></div>
-                    <div class="detail-item"><span class="detail-label">Aadhar Number</span><span class="detail-value" id="profileAadhar">Loading...</span></div>
+                    <div class="detail-item"><span class="detail-label">Identification Security Index</span><span class="detail-value" id="profileAadhar">[Aadhaar Redacted]</span></div>
                     <div class="detail-item"><span class="detail-label">Address</span><span class="detail-value" id="profileAddress">Loading...</span></div>
                 </div>
                 <div class="photo-placeholder"><i class="fa-solid fa-camera"></i><span>Photo</span></div>
@@ -348,8 +332,7 @@
             <h2 class="section-heading">Active Plan Usage</h2>
             <div class="detail-item">
                 <span class="detail-label">Check Detailed Report</span>
-                <button onclick="window.open('https://onepnplcustomer.onebroadband.in/Customer/Default.aspx?signature=56eb615cecb9d3aa94db2a97843e8e59d2532f4bc50f762f58334ff16d5900ee', '_blank')"
-                        style="padding:10px 20px; background:var(--primary-blue); border:none; color:white; border-radius:4px; cursor:pointer; width:100%;">
+                <button onclick="window.open('https://onepnplcustomer.onebroadband.in/Customer/Default.aspx?signature=56eb615cecb9d3aa94db2a97843e8e59d2532f4bc50f762f58334ff16d5900ee', '_blank')" style="padding:10px 20px; background:var(--primary-blue); border:none; color:white; border-radius:4px; cursor:pointer; width:100%;">
                     Usage Detailed View
                 </button>
             </div>
@@ -376,9 +359,7 @@
 </div>
 
 <script>
-    // --- 1. HELPER: FORMAT PAYMENT DATE ---
     function formatPaymentDisplay(dateString) {
-        // Checks for null, undefined, empty string, or the string 'null'
         if (!dateString || dateString === 'null') {
             return '<span style="color: #555; font-family: monospace; letter-spacing: 2px;">----/--/--</span>';
         }
@@ -396,7 +377,6 @@
 
             const customer = await response.json();
 
-            // 1. UPDATE NAME
             if(customer.fullName) {
                 document.getElementById('welcomeName').innerText = customer.fullName;
                 document.getElementById('profileName').innerText = customer.fullName;
@@ -404,14 +384,11 @@
                 document.getElementById('welcomeName').innerText = "Valued Customer";
             }
 
-            // 2. UPDATE PROFILE DETAILS
             try {
                 document.getElementById('profileFather').innerText = customer.fatherName || "N/A";
                 document.getElementById('profileMobile').innerText = customer.mobileNumber;
-                document.getElementById('profileAadhar').innerText = customer.aadharNumber || "XXXX";
                 document.getElementById('profileAddress').innerText = customer.address || "N/A";
 
-                // Update Plan Text & Dates
                 const planName = customer.currentPlan || "No Active Plan";
                 document.getElementById('profilePlan').innerText = planName;
 
@@ -419,11 +396,7 @@
                 if(document.getElementById('planEnd')) document.getElementById('planEnd').innerText = customer.planExpiryDate || "N/A";
 
                 highlightActivePlan(planName);
-
-                // Update Wallet
                 updateWalletUI(customer.walletBalance);
-
-                // --- NEW: LOAD TRANSACTIONS ---
                 loadMyTransactions();
 
             } catch (innerError) {
@@ -436,7 +409,6 @@
         }
     }
 
-    // --- 2. UPDATED TRANSACTION LOADER (THE FIX) ---
     async function loadMyTransactions() {
         try {
             const response = await fetch('/api/customer/transactions');
@@ -446,7 +418,6 @@
             const tbody = document.getElementById('txnHistoryBody');
 
             if(!tbody) return;
-
             tbody.innerHTML = '';
 
             if (txns.length === 0) {
@@ -459,7 +430,6 @@
                 if(t.status === 'Success') badgeClass = 'status-success';
                 if(t.status === 'Failed') badgeClass = 'status-failed';
 
-                // --- FIX LOGIC: Hide Date if Pending/Failed ---
                 let displayPaymentDate = t.paymentDate;
                 if (t.status !== 'Success') {
                     displayPaymentDate = null;
@@ -519,7 +489,6 @@
         if(event) event.currentTarget.classList.add('active');
     }
 
-    // --- SIDEBAR TOGGLE LOGIC ---
     function toggleSidebar() {
         const sidebar = document.getElementById('mySidebar');
         const backdrop = document.querySelector('.overlay-backdrop');

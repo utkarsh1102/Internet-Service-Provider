@@ -461,7 +461,7 @@
     // --- 1. LOAD CUSTOMERS ---
     async function loadCustomers() {
         try {
-            const response = await fetch('//api/admin/customers');
+            const response = await fetch('/api/admin/customers');
             const customers = await response.json();
             const tbody = document.getElementById('customerTableBody');
             tbody.innerHTML = '';
@@ -677,7 +677,7 @@ async function createCustomer() {
     }
 
     try {
-        const response = await fetch('//api/admin/add-customer', {
+        const response = await fetch('/api/admin/add-customer', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify(data)
@@ -716,7 +716,7 @@ async function createCustomer() {
     // --- 8. GLOBAL TRANSACTIONS (Sidebar) ---
     async function loadGlobalTransactions() {
         try {
-            const response = await fetch('//api/admin/transactions');
+            const response = await fetch('/api/admin/transactions');
             const transactions = await response.json();
             const tbody = document.getElementById('globalTransactionBody');
 
@@ -757,7 +757,7 @@ async function createCustomer() {
     // --- 9. INQUIRY (LEADS) ---
  async function loadInquiries() {
          try {
-            const response = await fetch('//api/admin/inquiries');
+            const response = await fetch('/api/admin/inquiries');
             const inquiries = await response.json();
 
             // --- FIX: SORT NEWEST FIRST (By ID Descending) ---
