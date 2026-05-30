@@ -461,7 +461,7 @@
     // --- 1. LOAD CUSTOMERS ---
     async function loadCustomers() {
         try {
-            const response = await fetch('http://localhost:8080/api/admin/customers');
+            const response = await fetch('//api/admin/customers');
             const customers = await response.json();
             const tbody = document.getElementById('customerTableBody');
             tbody.innerHTML = '';
@@ -519,7 +519,7 @@
         const tbody = document.getElementById('modalTxnHistory');
         tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">Loading...</td></tr>';
         try {
-            const response = await fetch(`http://localhost:8080/api/admin/transactions/${id}`);
+            const response = await fetch(`//api/admin/transactions/${id}`);
             const txns = await response.json();
             tbody.innerHTML = '';
             if(txns.length === 0) {
@@ -603,11 +603,11 @@
         };
 
         // 4. Send Request
-        let url = 'http://localhost:8080/api/admin/add-transaction';
+        let url = '//api/admin/add-transaction';
         let method = 'POST';
 
         if(currentEditingTxnId != null) {
-            url = `http://localhost:8080/api/admin/update-transaction/${currentEditingTxnId}`;
+            url = `//api/admin/update-transaction/${currentEditingTxnId}`;
             method = 'PUT';
         }
 
@@ -677,7 +677,7 @@ async function createCustomer() {
     }
 
     try {
-        const response = await fetch('http://localhost:8080/api/admin/add-customer', {
+        const response = await fetch('//api/admin/add-customer', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify(data)
@@ -716,7 +716,7 @@ async function createCustomer() {
     // --- 8. GLOBAL TRANSACTIONS (Sidebar) ---
     async function loadGlobalTransactions() {
         try {
-            const response = await fetch('http://localhost:8080/api/admin/transactions');
+            const response = await fetch('//api/admin/transactions');
             const transactions = await response.json();
             const tbody = document.getElementById('globalTransactionBody');
 
@@ -757,7 +757,7 @@ async function createCustomer() {
     // --- 9. INQUIRY (LEADS) ---
  async function loadInquiries() {
          try {
-            const response = await fetch('http://localhost:8080/api/admin/inquiries');
+            const response = await fetch('//api/admin/inquiries');
             const inquiries = await response.json();
 
             // --- FIX: SORT NEWEST FIRST (By ID Descending) ---
@@ -794,7 +794,7 @@ async function createCustomer() {
 
     async function updateInquiryStatus(id, newStatus) {
         try {
-            const response = await fetch(`http://localhost:8080/api/admin/update-inquiry/${id}`, {
+            const response = await fetch(`//api/admin/update-inquiry/${id}`, {
                 method: 'PUT',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({ status: newStatus })
@@ -806,7 +806,7 @@ async function createCustomer() {
     async function deleteInquiry(id) {
         if(!confirm("Delete this inquiry?")) return;
         try {
-            const response = await fetch(`http://localhost:8080/api/admin/delete-inquiry/${id}`, { method: 'DELETE' });
+            const response = await fetch(`//api/admin/delete-inquiry/${id}`, { method: 'DELETE' });
             if(response.ok) loadInquiries();
         } catch(e) { console.error(e); }
     }
@@ -838,14 +838,14 @@ async function createCustomer() {
             walletBalance: document.getElementById('modalWallet').value
         };
         try {
-            fetch(`http://localhost:8080/api/admin/update-customer/${currentEditingId}`, { method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data) })
+            fetch(`//api/admin/update-customer/${currentEditingId}`, { method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data) })
             .then(r => { if(r.ok) { alert("✔ Updated!"); disableEdit(); loadCustomers(); } else { alert("Failed"); }});
         } catch(e) { console.error(e); }
     }
 
     function deleteCustomer(id, name, mobile) {
         if (!confirm(`⚠️ Delete Customer?\nName: ${name}\nMobile: ${mobile}`)) return;
-        fetch(`http://localhost:8080/api/admin/delete-customer/${id}`, { method: 'DELETE' })
+        fetch(`//api/admin/delete-customer/${id}`, { method: 'DELETE' })
         .then(r => { if(r.ok) { alert("✔ Deleted!"); loadCustomers(); } else { alert("❌ Delete Failed"); }});
     }
 
