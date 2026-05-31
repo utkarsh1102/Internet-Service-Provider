@@ -1,8 +1,5 @@
 package com.example.isp.controller;
 
-
-
-
 import com.example.isp.service.OtpService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
