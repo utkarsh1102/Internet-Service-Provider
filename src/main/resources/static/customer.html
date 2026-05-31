@@ -257,11 +257,20 @@
         </div>
     </div>
 
-    <div class="header-right">
+    <div class="header-right" style="display: flex !important; justify-content: flex-end !important; align-items: center !important; gap: 20px !important;">
+
         <div id="walletBadge" class="wallet-badge bal-neutral">
             <i class="fa-solid fa-wallet"></i> Wallet Balance: <span id="walletAmount">Loading...</span>
         </div>
-        <div class="welcome-user">Welcome, <span id="welcomeName">Loading...</span></div>
+
+        <div class="welcome-user" style="white-space: nowrap; margin-left: 10px;">
+            Welcome, <span id="welcomeName">Loading...</span>
+        </div>
+
+        <button onclick="logout()" style="background: transparent; border: 1px solid var(--danger-red); color: var(--danger-red); padding: 6px 14px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; transition: 0.2s; display: flex; align-items: center; gap: 6px;" onmouseover="this.style.backgroundColor='rgba(255, 71, 87, 0.1)'" onmouseout="this.style.backgroundColor='transparent'">
+            <i class="fa-solid fa-right-from-bracket"></i> LOGOUT
+        </button>
+
     </div>
 </header>
 
@@ -286,9 +295,7 @@
             <i class="fa-solid fa-clock-rotate-left"></i> Transaction History
         </button>
 
-        <button class="menu-btn btn-logout" onclick="logout()">
-            <i class="fa-solid fa-right-from-bracket"></i> Logout
-        </button>
+
     </aside>
 
     <main class="content-area">
@@ -299,9 +306,22 @@
                     <div class="detail-item"><span class="detail-label">Name</span><span class="detail-value" id="profileName">Loading...</span></div>
                     <div class="detail-item"><span class="detail-label">Father's Name</span><span class="detail-value" id="profileFather">Loading...</span></div>
                     <div class="detail-item"><span class="detail-label">Mobile Number</span><span class="detail-value" id="profileMobile">Loading...</span></div>
-                    <div class="detail-item"><span class="detail-label">Aadhaar Number</span><span class="detail-value" id="profileAadhar">Loading...</span></div>
+                    <div class="detail-item"><span class="detail-label">Aadhar Number</span><span class="detail-value" id="profileAadhar">Loading...</span></div>
+                    <div class="detail-item"><span class="detail-label">Email ID</span><span class="detail-value" id="profileEmail">Loading...</span></div>
                     <div class="detail-item"><span class="detail-label">Address</span><span class="detail-value" id="profileAddress">Loading...</span></div>
                 </div>
+
+                <div style="flex: 1; padding-left: 40px; display: flex; flex-direction: column; gap: 35px;">
+                    <div class="detail-item">
+                        <span class="detail-label" style="font-size: 16px;">User Id</span>
+                        <span class="detail-value" id="profileUserId" style="font-size: 20px;">Loading...</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label" style="font-size: 16px;">Installation Date</span>
+                        <span class="detail-value" id="profileInstallationDate" style="font-size: 20px;">Loading...</span>
+                    </div>
+                </div>
+
                 <div class="photo-placeholder"><i class="fa-solid fa-camera"></i><span>Photo</span></div>
             </div>
         </section>
@@ -359,149 +379,200 @@
 </div>
 
 <script>
-    function formatPaymentDisplay(dateString) {
-        if (!dateString || dateString === 'null') {
-            return '<span style="color: #555; font-family: monospace; letter-spacing: 2px;">----/--/--</span>';
-        }
-        return dateString;
-    }
 
-    document.addEventListener("DOMContentLoaded", function() {
-        loadCustomerProfile();
-    });
+    // --- FORCE INSTANT LOGOUT & BREAK BROWSER BACK BUTTON HIT ---
+      (function () {
+          // 1. Force the page to forward itself if loaded from history tracking
+          window.history.forward();
 
-    async function loadCustomerProfile() {
-        try {
-            const response = await fetch('/api/customer/profile');
-            if (!response.ok) throw new Error("Failed to load profile");
+          // 2. Continuous historical tracking interceptor loops
+          function preventBackNavigation() {
+              window.history.forward();
+          }
 
-            const customer = await response.json();
+          // Trigger forward trap loops instantly on page interaction states
+          setTimeout(preventBackNavigation, 0);
 
-            if(customer.fullName) {
-                document.getElementById('welcomeName').innerText = customer.fullName;
-                document.getElementById('profileName').innerText = customer.fullName;
-            } else {
-                document.getElementById('welcomeName').innerText = "Valued Customer";
-            }
+          window.onunload = function () { null };
 
-            try {
-                document.getElementById('profileFather').innerText = customer.fatherName || "N/A";
-                document.getElementById('profileMobile').innerText = customer.mobileNumber;
-                document.getElementById('profileAddress').innerText = customer.address || "N/A";
-                document.getElementById('profileAadhar').innerText = customer.aadharNumber || "N/A";
+          // 3. Trap back events using pageshow monitoring
+          window.addEventListener('pageshow', function (event) {
+              // If the user lands via history back button, force an absolute reload to hit Spring Security
+              if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
+                  window.location.reload();
+              }
+          });
+      })();
+      function formatPaymentDisplay(dateString) {
+          if (!dateString || dateString === 'null') {
+              return '<span style="color: #555; font-family: monospace; letter-spacing: 2px;">----/--/--</span>';
+          }
+          return dateString;
+      }
 
-                const planName = customer.currentPlan || "No Active Plan";
-                document.getElementById('profilePlan').innerText = planName;
+      document.addEventListener("DOMContentLoaded", function() {
+          loadCustomerProfile();
+      });
 
-                if(document.getElementById('planStart')) document.getElementById('planStart').innerText = customer.planPurchaseDate || "N/A";
-                if(document.getElementById('planEnd')) document.getElementById('planEnd').innerText = customer.planExpiryDate || "N/A";
+  async function loadCustomerProfile() {
+      try {
+          const response = await fetch('/api/customer/profile');
+          if (!response.ok) throw new Error("Failed to load profile");
 
-                highlightActivePlan(planName);
-                updateWalletUI(customer.walletBalance);
-                loadMyTransactions();
+          const customer = await response.json();
 
-            } catch (innerError) {
-                console.error("Error updating details:", innerError);
-            }
+          if(customer.fullName) {
+              document.getElementById('welcomeName').innerText = customer.fullName;
+              document.getElementById('profileName').innerText = customer.fullName;
+          } else {
+              document.getElementById('welcomeName').innerText = "Valued Customer";
+          }
 
-        } catch (fatalError) {
-            console.error("Fatal API Error:", fatalError);
-            document.getElementById('welcomeName').innerText = "Guest";
-        }
-    }
+          try {
+              document.getElementById('profileFather').innerText = customer.fatherName || "N/A";
+              document.getElementById('profileMobile').innerText = customer.mobileNumber;
+              document.getElementById('profileAddress').innerText = customer.address || "N/A";
+              document.getElementById('profileAadhar').innerText = customer.aadharNumber || "N/A";
+              document.getElementById('profileEmail').innerText = customer.email || "N/A";
 
-    async function loadMyTransactions() {
-        try {
-            const response = await fetch('/api/customer/transactions');
-            if (!response.ok) throw new Error("Failed to load transactions");
+              // --- FIXED PORTAL ADDITIONS ASSIGNED HERE ---
+              const portalId = customer.portalUserId;
 
-            const txns = await response.json();
-            const tbody = document.getElementById('txnHistoryBody');
+              // Fix 1: Added leading zeros padding support
+              document.getElementById('profileUserId').innerText = (portalId !== null && portalId !== undefined && portalId !== "")
+                  ? "dangiwifi" + String(portalId).padStart(3, '0')
+                  : "N/A";
 
-            if(!tbody) return;
-            tbody.innerHTML = '';
+              // Fix 2: Added long readable date formatting support
+              document.getElementById('profileInstallationDate').innerText = convertToLongReadableDate(customer.registrationDate);
 
-            if (txns.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#888; padding: 20px;">No transactions found.</td></tr>';
-                return;
-            }
+              const planName = customer.currentPlan || "No Active Plan";
+              document.getElementById('profilePlan').innerText = planName;
 
-            txns.forEach(t => {
-                let badgeClass = 'status-pending';
-                if(t.status === 'Success') badgeClass = 'status-success';
-                if(t.status === 'Failed') badgeClass = 'status-failed';
+              if(document.getElementById('planStart')) document.getElementById('planStart').innerText = customer.planPurchaseDate || "N/A";
+              if(document.getElementById('planEnd')) document.getElementById('planEnd').innerText = customer.planExpiryDate || "N/A";
 
-                let displayPaymentDate = t.paymentDate;
-                if (t.status !== 'Success') {
-                    displayPaymentDate = null;
-                }
+              highlightActivePlan(planName);
+              updateWalletUI(customer.walletBalance);
+              loadMyTransactions();
 
-                const row = `
-                    <tr>
-                        <td>${t.date}</td>
-                        <td>${formatPaymentDisplay(displayPaymentDate)}</td>
-                        <td>${t.type || 'Online'}</td>
-                        <td>${t.description}</td>
-                        <td style="font-weight:bold; color:white;">₹${t.amount}</td>
-                        <td><span class="status-badge ${badgeClass}">${t.status}</span></td>
-                    </tr>
-                `;
-                tbody.innerHTML += row;
-            });
+          } catch (innerError) {
+              console.error("Error updating details:", innerError);
+          }
 
-        } catch (e) {
-            console.error(e);
-            const tbody = document.getElementById('txnHistoryBody');
-            if(tbody) tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:red; padding: 20px;">Failed to load history.</td></tr>';
-        }
-    }
+      } catch (fatalError) {
+          console.error("Fatal API Error:", fatalError);
+          document.getElementById('welcomeName').innerText = "Guest";
+      }
+  }
 
-    function updateWalletUI(balance) {
-        if(balance === null || balance === undefined) balance = 0.0;
-        const badge = document.getElementById('walletBadge');
-        const amountSpan = document.getElementById('walletAmount');
-        amountSpan.innerText = "₹" + parseFloat(balance).toFixed(2);
-        badge.classList.remove('bal-green', 'bal-red', 'bal-neutral');
-        if (balance > 0) badge.classList.add('bal-green');
-        else if (balance < 0) badge.classList.add('bal-red');
-        else badge.classList.add('bal-neutral');
-    }
+      function convertToLongReadableDate(dateStr) {
+      if (!dateStr || dateStr === 'null') return "N/A";
+      // Checks if the date format is YYYY-MM-DD
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr; // Fallback if already formatted
 
-    function highlightActivePlan(planName) {
-        document.querySelectorAll('.plan-box').forEach(b => b.classList.remove('active-plan'));
-        if(!planName) return;
-        if(planName.includes("Silver") || planName.includes("50 Mbps")) document.getElementById('plan-silver').classList.add('active-plan');
-        else if(planName.includes("Gold") || planName.includes("100 Mbps")) document.getElementById('plan-gold').classList.add('active-plan');
-        else if(planName.includes("Platinum") || planName.includes("200 Mbps")) document.getElementById('plan-platinum').classList.add('active-plan');
-    }
+      const year = parts[0];
+      const monthIndex = parseInt(parts[1], 10) - 1;
+      const day = parseInt(parts[2], 10); // parseInt removes leading zero from day, e.g., "08" -> 8
 
-    function logout() {
-        if(confirm("Are you sure you want to logout?")) {
-            window.location.href = "/logout";
-        }
-    }
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-    function showSection(sectionId) {
-        const sections = document.querySelectorAll('.content-section');
-        sections.forEach(s => s.classList.remove('active-section'));
-        document.getElementById(sectionId).classList.add('active-section');
-        const buttons = document.querySelectorAll('.menu-btn');
-        buttons.forEach(b => b.classList.remove('active'));
-        if(event) event.currentTarget.classList.add('active');
-    }
+      return `${day}-${months[monthIndex]}-${year}`;
+  }
 
-    function toggleSidebar() {
-        const sidebar = document.getElementById('mySidebar');
-        const backdrop = document.querySelector('.overlay-backdrop');
+      async function loadMyTransactions() {
+          try {
+              const response = await fetch('/api/customer/transactions');
+              if (!response.ok) throw new Error("Failed to load transactions");
 
-        if (sidebar.classList.contains('active')) {
-            sidebar.classList.remove('active');
-            backdrop.classList.remove('active');
-        } else {
-            sidebar.classList.add('active');
-            backdrop.classList.add('active');
-        }
-    }
+              const txns = await response.json();
+              const tbody = document.getElementById('txnHistoryBody');
+
+              if(!tbody) return;
+              tbody.innerHTML = '';
+
+              if (txns.length === 0) {
+                  tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#888; padding: 20px;">No transactions found.</td></tr>';
+                  return;
+              }
+
+              txns.forEach(t => {
+                  let badgeClass = 'status-pending';
+                  if(t.status === 'Success') badgeClass = 'status-success';
+                  if(t.status === 'Failed') badgeClass = 'status-failed';
+
+                  let displayPaymentDate = t.paymentDate;
+                  if (t.status !== 'Success') {
+                      displayPaymentDate = null;
+                  }
+
+                  const row = `
+                      <tr>
+                          <td>${t.date}</td>
+                          <td>${formatPaymentDisplay(displayPaymentDate)}</td>
+                          <td>${t.type || 'Online'}</td>
+                          <td>${t.description}</td>
+                          <td style="font-weight:bold; color:white;">₹${t.amount}</td>
+                          <td><span class="status-badge ${badgeClass}">${t.status}</span></td>
+                      </tr>
+                  `;
+                  tbody.innerHTML += row;
+              });
+
+          } catch (e) {
+              console.error(e);
+              const tbody = document.getElementById('txnHistoryBody');
+              if(tbody) tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:red; padding: 20px;">Failed to load history.</td></tr>';
+          }
+      }
+
+      function updateWalletUI(balance) {
+          if(balance === null || balance === undefined) balance = 0.0;
+          const badge = document.getElementById('walletBadge');
+          const amountSpan = document.getElementById('walletAmount');
+          amountSpan.innerText = "₹" + parseFloat(balance).toFixed(2);
+          badge.classList.remove('bal-green', 'bal-red', 'bal-neutral');
+          if (balance > 0) badge.classList.add('bal-green');
+          else if (balance < 0) badge.classList.add('bal-red');
+          else badge.classList.add('bal-neutral');
+      }
+
+      function highlightActivePlan(planName) {
+          document.querySelectorAll('.plan-box').forEach(b => b.classList.remove('active-plan'));
+          if(!planName) return;
+          if(planName.includes("Silver") || planName.includes("50 Mbps")) document.getElementById('plan-silver').classList.add('active-plan');
+          else if(planName.includes("Gold") || planName.includes("100 Mbps")) document.getElementById('plan-gold').classList.add('active-plan');
+          else if(planName.includes("Platinum") || planName.includes("200 Mbps")) document.getElementById('plan-platinum').classList.add('active-plan');
+      }
+
+      function logout() {
+          if(confirm("Are you sure you want to logout?")) {
+              window.location.href = "/logout";
+          }
+      }
+
+      function showSection(sectionId) {
+          const sections = document.querySelectorAll('.content-section');
+          sections.forEach(s => s.classList.remove('active-section'));
+          document.getElementById(sectionId).classList.add('active-section');
+          const buttons = document.querySelectorAll('.menu-btn');
+          buttons.forEach(b => b.classList.remove('active'));
+          if(event) event.currentTarget.classList.add('active');
+      }
+
+      function toggleSidebar() {
+          const sidebar = document.getElementById('mySidebar');
+          const backdrop = document.querySelector('.overlay-backdrop');
+
+          if (sidebar.classList.contains('active')) {
+              sidebar.classList.remove('active');
+              backdrop.classList.remove('active');
+          } else {
+              sidebar.classList.add('active');
+              backdrop.classList.add('active');
+          }
+      }
 </script>
 </body>
 </html>

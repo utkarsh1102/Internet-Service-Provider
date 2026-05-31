@@ -2,8 +2,6 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-<!-- With this line Destop site it open   -->
-<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
     <title>DWNS Fiber Admin</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -125,110 +123,103 @@
         .close-modal:hover { color: white; }
         .edit-btn { float: right; font-size: 12px; background: #222; border: 1px solid #444; color: white; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
 
+        /* --- PREMIUM MENU TOGGLE (Header) --- */
+        .menu-toggle {
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-white);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 15px;
+            border: none;
+            background: transparent;
+            transition: 0.3s;
+            opacity: 0.8;
+        }
+        .menu-toggle:hover { opacity: 1; color: var(--primary-blue); }
+        .menu-toggle i { font-size: 16px; }
 
-        /*--- this is the new function i'm adding ---- */
+        /* --- LUXURY SIDEBAR OVERLAY --- */
+        .sidebar {
+            position: fixed;
+            left: -400px;
+            top: 0;
+            width: 350px;
+            height: 100%;
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid #222;
+            padding: 40px 50px;
+            z-index: 2000;
+            transition: left 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            display: flex; flex-direction: column; gap: 20px;
+            box-shadow: 10px 0 30px rgba(0,0,0,0.8);
+        }
+        .sidebar.active { left: 0; }
 
-        /* --- 1. PREMIUM MENU TOGGLE (Header) --- */
-    .menu-toggle {
-        cursor: pointer;
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        color: var(--text-white);
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 10px 15px;
-        border: none;
-        background: transparent;
-        transition: 0.3s;
-        opacity: 0.8;
-    }
-    .menu-toggle:hover { opacity: 1; color: var(--primary-blue); }
-    .menu-toggle i { font-size: 16px; }
+        /* --- ELEGANT CLOSE BUTTON --- */
+        .close-sidebar-btn {
+            color: #666;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-bottom: 40px;
+            display: flex; align-items: center; gap: 10px;
+            transition: 0.3s;
+        }
+        .close-sidebar-btn:hover { color: white; }
+        .close-sidebar-btn i { font-size: 16px; }
 
-    /* --- 2. LUXURY SIDEBAR OVERLAY --- */
-    .sidebar {
-        position: fixed;
-        left: -400px; /* Hidden */
-        top: 0;
-        width: 350px; /* Wider for elegance */
-        height: 100%;
-        background: rgba(5, 5, 5, 0.95); /* Deep black, slight see-through */
-        backdrop-filter: blur(10px); /* Glass effect */
-        border-right: 1px solid #222;
-        padding: 40px 50px;
-        z-index: 2000;
-        transition: left 0.5s cubic-bezier(0.25, 1, 0.5, 1); /* Smooth slide */
-        display: flex; flex-direction: column; gap: 20px;
-        box-shadow: 10px 0 30px rgba(0,0,0,0.8);
-    }
-    .sidebar.active { left: 0; }
+        /* --- TEXT-ONLY MENU LINKS --- */
+        .sidebar .menu-btn {
+            background: transparent !important;
+            border: none !important;
+            color: #888;
+            font-size: 16px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-align: left;
+            padding: 10px 0;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex; align-items: center; gap: 15px;
+            border-bottom: 1px solid transparent;
+        }
+        .sidebar .menu-btn:hover,
+        .sidebar .menu-btn.active {
+            color: white;
+            padding-left: 10px;
+        }
+        .sidebar .menu-btn i { width: 25px; text-align: center; }
 
-    /* --- 3. ELEGANT CLOSE BUTTON --- */
-    .close-sidebar-btn {
-        color: #666;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        cursor: pointer;
-        margin-bottom: 40px;
-        display: flex; align-items: center; gap: 10px;
-        transition: 0.3s;
-    }
-    .close-sidebar-btn:hover { color: white; }
-    .close-sidebar-btn i { font-size: 16px; }
+        /* --- LOGOUT BUTTON --- */
+        .sidebar .btn-logout {
+            margin-top: auto;
+            color: var(--danger-red) !important;
+            font-size: 14px;
+        }
+        .sidebar .btn-logout:hover { color: #ff6b6b !important; }
 
-    /* --- 4. TEXT-ONLY MENU LINKS --- */
-    /* Overriding old button styles to look like text links */
-    .sidebar .menu-btn {
-        background: transparent !important;
-        border: none !important;
-        color: #888;
-        font-size: 16px;
-        font-weight: 400;
-        letter-spacing: 1px;
-        text-align: left;
-        padding: 10px 0;
-        cursor: pointer;
-        transition: 0.3s;
-        display: flex; align-items: center; gap: 15px;
-        border-bottom: 1px solid transparent;
-    }
-    .sidebar .menu-btn:hover,
-    .sidebar .menu-btn.active {
-        color: white;
-        padding-left: 10px; /* Slight movement on hover */
-    }
-    .sidebar .menu-btn i { width: 25px; text-align: center; }
+        /* --- BACKDROP --- */
+        .overlay-backdrop {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(4px);
+            z-index: 1500;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .overlay-backdrop.active { display: block; opacity: 1; }
 
-    /* --- 5. LOGOUT BUTTON --- */
-    .sidebar .btn-logout {
-        margin-top: auto;
-        color: var(--danger-red) !important;
-        font-size: 14px;
-    }
-    .sidebar .btn-logout:hover { color: #ff6b6b !important; }
-
-    /* --- 6. BACKDROP --- */
-    .overlay-backdrop {
-        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-        background: rgba(0,0,0,0.8);
-        backdrop-filter: blur(4px);
-        z-index: 1500;
-        display: none;
-        opacity: 0;
-        transition: opacity 0.4s ease;
-    }
-    .overlay-backdrop.active { display: block; opacity: 1; }
-
-    /* Content Adjustment */
-    .content { margin-left: 0; width: 100%; padding: 40px; }
-
-
-
+        /* Content Adjustment */
+        .content { margin-left: 0; width: 100%; padding: 40px; }
     </style>
 </head>
 <body>
@@ -243,15 +234,19 @@
             <i class="fa-solid fa-server" style="color:var(--primary-blue)"></i> DWNS Fiber Admin
         </div>
     </div>
-    <div style="font-size: 13px; color: var(--text-gray); letter-spacing: 1px; text-transform:uppercase;">Super Admin</div>
-</header>
+    </div>
+    <div style="display: flex; align-items: center; gap: 20px;">
+        <div style="font-size: 13px; color: var(--text-gray); letter-spacing: 1px; text-transform:uppercase;">Super Admin</div>
+        <button onclick="logout()" style="background: transparent; border: 1px solid var(--danger-red); color: var(--danger-red); padding: 6px 14px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; transition: 0.2s; display: flex; align-items: center; gap: 6px;" onmouseover="this.style.backgroundColor='rgba(255, 71, 87, 0.1)'" onmouseout="this.style.backgroundColor='transparent'">
+            <i class="fa-solid fa-right-from-bracket"></i> LOGOUT
+        </button>
+    </div>
+</header></header>
 
 <div class="overlay-backdrop" onclick="toggleSidebar()"></div>
 
 <div class="container">
-
     <div class="sidebar" id="mySidebar">
-
         <div class="close-sidebar-btn" onclick="toggleSidebar()">
             <i class="fa-solid fa-xmark"></i> CLOSE
         </div>
@@ -268,15 +263,10 @@
         <button class="menu-btn" onclick="showPage('inquiry', this); toggleSidebar()">
             <i class="fa-solid fa-headset"></i> Inquiry (Leads)
         </button>
-
-        <button class="menu-btn btn-logout" onclick="logout()">
-            <i class="fa-solid fa-right-from-bracket"></i> Logout
-        </button>
     </div>
 
     <div class="content">
-
-        <div id="add-customer" class="page-section ">
+        <div id="add-customer" class="page-section">
             <h2>Add New Customer</h2>
             <div class="form-section-title">Personal Details</div>
             <div class="form-grid">
@@ -285,6 +275,18 @@
                 <div class="input-group"><label>Mobile Number (Username)</label><input type="tel" id="custMobile" placeholder="10-digit Mobile Number" maxlength="10" oninput="formatMobile(this)"><small style="color: #666; font-size: 11px;">* Enter 10 digits only</small></div>
                 <div class="input-group"><label>Aadhar Number</label><input type="text" id="custAadhar" placeholder="XXXX XXXX XXXX" maxlength="14" oninput="formatAadhar(this)"><small style="color: #666; font-size: 11px;">* Auto-formats</small></div>
                 <div class="input-group"><label>Initial Plan / Installation</label><select id="custPlan"><option value="New Installation">New Installation (Startup)</option><option value="Silver Plan (50 Mbps)">Silver Plan (100 Mbps)</option><option value="Gold Plan (100 Mbps)">Gold Plan (200 Mbps)</option><option value="Platinum Plan (200 Mbps)">Platinum Plan (300 Mbps)</option></select></div>
+                <div class="input-group">
+                    <label>Registration / Installation Date</label>
+                    <input type="date" id="custRegistrationDate">
+                </div>
+                <div class="input-group">
+                    <label>User ID (dangiwifi)</label>
+                    <input type="number" id="custUserId" step="1" placeholder="e.g. 10452" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                </div>
+                <div class="input-group">
+                    <label>Email ID</label>
+                    <input type="email" id="custEmail" step="1" placeholder="Enter Email Address">
+                </div>
                 <div class="input-group"></div>
                 <div class="input-group full-width"><label>Address</label><textarea id="custAddress" rows="3" placeholder="Enter Full Installation Address"></textarea></div>
             </div>
@@ -293,9 +295,21 @@
 
         <div id="customer-list" class="page-section active">
             <h2>Customer Details</h2>
-            <div class="search-box"><input type="text" id="searchInput" class="search-input" placeholder="Search by Name or Mobile ID..." onkeyup="searchCustomers()"></div>
+            <div class="search-box">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search by Name or Mobile ID..." onkeyup="searchCustomers()">
+            </div>
             <table id="customerTable">
-                <thead><tr><th>ID</th><th>Name</th><th>Mobile</th><th>Plan</th><th>Status</th><th>Actions</th></tr></thead>
+                <thead>
+                <tr>
+                    <th>Sr No</th>
+                    <th>User ID</th>
+                    <th>Name</th>
+                    <th>Mobile</th>
+                    <th>Plan</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
                 <tbody id="customerTableBody"></tbody>
             </table>
         </div>
@@ -314,20 +328,13 @@
             </div>
 
             <div class="search-box" style="margin-bottom: 20px; display: flex; gap: 15px;">
-
-                <input type="text"
-                       id="txnSearchInput"
-                       placeholder="Search by Date, Txn ID, or Customer..."
-                       style="padding: 10px; width: 400px; background: #1a1a1a; border: 1px solid #333; color: white; border-radius: 6px;"
-                       onkeyup="filterTransactions()"> <select id="txnStatusFilter"
-                                                               onchange="filterTransactions()"
-                                                               style="padding: 10px; width: 150px; background: #1a1a1a; border: 1px solid #333; color: white; border-radius: 6px; cursor: pointer;">
-                <option value="ALL">All Status</option>
-                <option value="SUCCESS">Success</option>
-                <option value="PENDING">Pending</option>
-                <option value="FAILED">Failed</option>
-            </select>
-
+                <input type="text" id="txnSearchInput" placeholder="Search by Date, Txn ID, or Customer..." style="padding: 10px; width: 400px; background: #1a1a1a; border: 1px solid #333; color: white; border-radius: 6px;" onkeyup="filterTransactions()">
+                <select id="txnStatusFilter" onchange="filterTransactions()" style="padding: 10px; width: 150px; background: #1a1a1a; border: 1px solid #333; color: white; border-radius: 6px; cursor: pointer;">
+                    <option value="ALL">All Status</option>
+                    <option value="SUCCESS">Success</option>
+                    <option value="PENDING">Pending</option>
+                    <option value="FAILED">Failed</option>
+                </select>
             </div>
 
             <table>
@@ -346,13 +353,11 @@
                 <tbody id="globalTransactionBody"></tbody>
             </table>
         </div>
-
     </div>
 </div>
 
 <div id="customerModal" class="modal-overlay">
     <div class="modal-box">
-
         <div class="modal-header">
             <h3>Customer: <span id="modalTitleName" style="color:var(--primary-blue)"></span></h3>
             <span class="close-modal" onclick="closeModal()">&times;</span>
@@ -364,9 +369,21 @@
             <div class="input-group"><label>Mobile</label><input type="text" id="modalMobile" disabled></div>
             <div class="input-group"><label>Password</label><input type="text" id="modalPassword" style="color:#00c853; font-weight:bold;" disabled></div>
             <div class="input-group"><label>Current Plan</label><select id="modalPlan" disabled><option value="No Plan">No Plan</option><option value="Silver Plan (100 Mbps)">Silver Plan (100 Mbps)</option><option value="Gold Plan (200 Mbps)">Gold Plan (200 Mbps)</option><option value="Platinum Plan (300 Mbps)">Platinum Plan (300 Mbps)</option></select></div>
+            <div class="input-group">
+                <label>Email ID</label>
+                <input type="email" id="modalEmail" placeholder="Enter Email Address" disabled>
+            </div>
             <div class="input-group full-width"><label>Wallet Balance (₹)</label><input type="number" id="modalWallet" placeholder="0.00" disabled oninput="updateWalletColor(this)"></div>
             <div class="input-group"><label>Purchase Date</label><input type="date" id="modalPurchaseDate" disabled onchange="validateExpiryDate()"></div>
             <div class="input-group"><label>Expiry Date</label><input type="date" id="modalExpiryDate" disabled></div>
+            <div class="input-group">
+                <label>Registration Date</label>
+                <input type="date" id="modalRegistrationDate" disabled>
+            </div>
+            <div class="input-group">
+                <label>User ID (Integer)</label>
+                <input type="number" id="modalUserId" step="1" disabled oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+            </div>
             <div class="input-group"><label>Status</label><select id="modalStatus" disabled><option value="Active">Active</option><option value="Expired">Expired</option></select></div>
             <div class="input-group full-width"><label>Address</label><textarea id="modalAddress" rows="2" disabled></textarea></div>
         </div>
@@ -386,15 +403,8 @@
             <div id="formTitle" style="color:white; font-weight:bold; margin-bottom:15px; text-transform:uppercase; font-size:12px;">New Bill Entry</div>
 
             <div class="form-grid">
-                <div class="input-group">
-                    <label>Activation Date</label>
-                    <input type="date" id="txnDate">
-                </div>
-                <div class="input-group">
-                    <label>Payment Date</label>
-                    <input type="date" id="txnPaymentDate">
-                </div>
-
+                <div class="input-group"><label>Activation Date</label><input type="date" id="txnDate"></div>
+                <div class="input-group"><label>Payment Date</label><input type="date" id="txnPaymentDate"></div>
                 <div class="input-group">
                     <label>Type</label>
                     <select id="txnType"><option>Cash</option><option>Online</option><option>Admin Adjustment</option></select>
@@ -403,16 +413,12 @@
                     <label>Description</label>
                     <select id="txnDesc"><option>Monthly Bill 100 Mbps</option><option>Monthly Bill 200 Mbps</option><option>Monthly Bill 300 Mbps</option><option>Installation Fee</option></select>
                 </div>
-                <div class="input-group">
-                    <label>Amount (₹)</label>
-                    <input type="number" id="txnAmount" placeholder="0.00">
-                </div>
+                <div class="input-group"><label>Amount (₹)</label><input type="number" id="txnAmount" placeholder="0.00"></div>
                 <div class="input-group full-width">
                     <label>Status</label>
                     <select id="txnStatus"><option value="Success">Success</option><option value="Pending">Pending</option><option value="Failed">Failed</option></select>
                 </div>
             </div>
-
             <button id="btnSaveTxn" class="btn btn-primary" style="width:100%; margin-top:10px;" onclick="saveOrUpdateTransaction()">Save Transaction</button>
         </div>
 
@@ -430,7 +436,6 @@
             </thead>
             <tbody id="modalTxnHistory"></tbody>
         </table>
-
     </div>
 </div>
 
@@ -438,8 +443,6 @@
     let currentEditingTxnId = null;
     let currentEditingId = null;
 
-    // --- HELPER: FORMAT PAYMENT DATE ---
-    // This function checks if date is null and shows the placeholder
     function formatPaymentDisplay(dateString) {
         if (!dateString || dateString === 'null') {
             return '<span style="color: #555; font-family: monospace; letter-spacing: 2px;">----/--/--</span>';
@@ -447,7 +450,6 @@
         return dateString;
     }
 
-    // --- NAVIGATION ---
     function showPage(pageId, btn) {
         document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
         document.getElementById(pageId).classList.add('active');
@@ -458,63 +460,76 @@
         if(pageId === 'transactions') loadGlobalTransactions();
     }
 
-    // --- 1. LOAD CUSTOMERS ---
-    async function loadCustomers() {
-        try {
-            const response = await fetch('/api/admin/customers');
-            const customers = await response.json();
-            const tbody = document.getElementById('customerTableBody');
-            tbody.innerHTML = '';
-            customers.forEach((cust, index) => {
-                const statusClass = cust.status === 'Active' ? 'status-active' : 'status-expired';
-                const pDate = cust.planPurchaseDate || "";
-                const eDate = cust.planExpiryDate || "";
-                const wallet = cust.walletBalance || 0.0;
-                const row = `<tr>
-                    <td>${index + 1}</td>
-                    <td>${cust.fullName}</td>
-                    <td>${cust.mobileNumber}</td>
-                    <td>${cust.currentPlan || 'No Plan'}</td>
-                    <td><span class="status-badge ${statusClass}">${cust.status || 'Active'}</span></td>
-                    <td>
-                        <button class="action-btn btn-view" onclick="openModal(${cust.id}, '${cust.fullName}', '${cust.fatherName || ''}', '${cust.mobileNumber}', '${cust.currentPlan || ''}', '${cust.status || 'Active'}', '${cust.address}', '${cust.plainPassword || 'N/A'}', '${pDate}', '${eDate}', ${wallet})">
-                            <i class="fa-solid fa-eye"></i> View
-                        </button>
-                        <button class="action-btn btn-delete" onclick="deleteCustomer(${cust.id}, '${cust.fullName}', '${cust.mobileNumber}')">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </td>
-                </tr>`;
-                tbody.innerHTML += row;
-            });
-        } catch(e) { console.error(e); }
-    }
+   async function loadCustomers() {
+    try {
+        const response = await fetch('/api/admin/customers');
+        const customers = await response.json();
+        const tbody = document.getElementById('customerTableBody');
+        tbody.innerHTML = '';
+        customers.forEach((cust, index) => {
+            const statusClass = cust.status === 'Active' ? 'status-active' : 'status-expired';
+            const pDate = cust.planPurchaseDate || "";
+            const eDate = cust.planExpiryDate || "";
+            const wallet = cust.walletBalance || 0.0;
 
-    // --- 2. OPEN MODAL ---
-    async function openModal(id, name, father, mobile, plan, status, address, password, pDate, eDate, wallet) {
-        currentEditingId = id;
-        document.getElementById('customerModal').style.display = 'flex';
+            const regDate = cust.registrationDate || "";
+            const portalId = cust.portalUserId || "";
 
-        document.getElementById('modalTitleName').innerText = name;
-        document.getElementById('modalName').value = name;
-        document.getElementById('modalFather').value = father;
-        document.getElementById('modalMobile').value = mobile;
-        document.getElementById('modalPlan').value = plan;
-        document.getElementById('modalStatus').value = status;
-        document.getElementById('modalAddress').value = address;
-        document.getElementById('modalPassword').value = password;
+            const formattedUserId = (portalId !== null && portalId !== undefined && portalId !== "")
+                ? "dangiwifi" + String(portalId).padStart(3, '0')
+                : "N/A";
+            const row = `<tr>
+                <td>${index + 1}</td>
+                <td>${formattedUserId}</td>
+                <td>${cust.fullName}</td>
+                <td>${cust.mobileNumber}</td>
+                <td>${cust.currentPlan || 'No Plan'}</td>
+                <td><span class="status-badge ${statusClass}">${cust.status || 'Active'}</span></td>
+                <td>
+                    <button class="action-btn btn-view" onclick="openModal(${cust.id}, '${cust.fullName}', '${cust.fatherName || ''}', '${cust.mobileNumber}', '${cust.currentPlan || ''}', '${cust.status || 'Active'}', '${cust.address}', '${cust.email || ''}', '${cust.plainPassword || 'N/A'}', '${pDate}', '${eDate}', ${wallet}, '${regDate}', '${portalId}')">
+                        <i class="fa-solid fa-eye"></i> View
+                    </button>
+                    <button class="action-btn btn-delete" onclick="deleteCustomer(${cust.id}, '${cust.fullName}', '${cust.mobileNumber}')">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </td>
+            </tr>`;
+            tbody.innerHTML += row;
+        });
+    } catch(e) { console.error(e); }
+}
 
-        const wInput = document.getElementById('modalWallet');
-        wInput.value = wallet; updateWalletColor(wInput);
-        document.getElementById('modalPurchaseDate').value = convertToInputDate(pDate);
-        document.getElementById('modalExpiryDate').value = convertToInputDate(eDate);
+  async function openModal(id, name, father, mobile, plan, status, address, email, password, pDate, eDate, wallet, regDate, userId) {
+    currentEditingId = id;
+    document.getElementById('customerModal').style.display = 'flex';
 
-        document.getElementById('newTxnForm').style.display = 'none';
-        disableEdit();
-        await loadCustomerHistory(id);
-    }
+    document.getElementById('modalTitleName').innerText = name;
+    document.getElementById('modalName').value = name;
+    document.getElementById('modalFather').value = father;
+    document.getElementById('modalMobile').value = mobile;
+    document.getElementById('modalPlan').value = plan;
+    document.getElementById('modalStatus').value = status;
+    document.getElementById('modalAddress').value = address || "";
+    document.getElementById('modalPassword').value = password;
 
-    // --- 3. LOAD HISTORY (Modal) ---
+    // FIXED: Maps the parameter directly into the modal UI element
+    document.getElementById('modalEmail').value = email || "";
+
+    document.getElementById('modalRegistrationDate').value = regDate || "";
+    document.getElementById('modalUserId').value = (userId && userId !== 'null') ? userId : "";
+
+    const wInput = document.getElementById('modalWallet');
+    wInput.value = wallet;
+    updateWalletColor(wInput);
+
+    document.getElementById('modalPurchaseDate').value = convertToInputDate(pDate);
+    document.getElementById('modalExpiryDate').value = convertToInputDate(eDate);
+
+    document.getElementById('newTxnForm').style.display = 'none';
+    disableEdit();
+    await loadCustomerHistory(id);
+}
+
     async function loadCustomerHistory(id) {
         const tbody = document.getElementById('modalTxnHistory');
         tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">Loading...</td></tr>';
@@ -531,11 +546,8 @@
                 if(t.status === 'Success') badgeClass = 'status-success';
                 else if(t.status === 'Failed') badgeClass = 'status-failed';
 
-                // --- LOGIC FIX: Hide Payment Date in Modal too ---
                 let displayPaymentDate = t.paymentDate;
-                if(t.status !== 'Success') {
-                    displayPaymentDate = null;
-                }
+                if(t.status !== 'Success') { displayPaymentDate = null; }
 
                 const row = `<tr>
                     <td>${t.date}</td>
@@ -556,42 +568,27 @@
         } catch(e) { console.error(e); }
     }
 
-    // --- 4. EDIT TRANSACTION ---
     function editTransaction(id, date, payDate, type, desc, amount, status) {
         currentEditingTxnId = id;
-
         document.getElementById('newTxnForm').style.display = 'block';
         document.getElementById('formTitle').innerText = "Edit Transaction";
         document.getElementById('btnSaveTxn').innerText = "Update Transaction";
-
         document.getElementById('txnDate').value = date;
-
-        // If payDate is 'null' string or empty, the input stays empty
         document.getElementById('txnPaymentDate').value = (payDate && payDate !== 'null') ? payDate : "";
-
         document.getElementById('txnType').value = type;
         document.getElementById('txnDesc').value = desc;
         document.getElementById('txnAmount').value = amount;
         document.getElementById('txnStatus').value = status;
     }
 
-    // --- 5. SAVE OR UPDATE TRANSACTION ---
     async function saveOrUpdateTransaction() {
-        // 1. Validation
         if(!document.getElementById('txnAmount').value || !document.getElementById('txnDate').value) {
             alert("Please enter Activation Date and Amount."); return;
         }
-
-        // 2. Get Input Values
         const statusVal = document.getElementById('txnStatus').value;
         let pDateValue = document.getElementById('txnPaymentDate').value;
+        if (statusVal !== 'Success') { pDateValue = null; }
 
-        // --- LOGIC FIX: If Status is NOT Success, Payment Date MUST be null ---
-        if (statusVal !== 'Success') {
-            pDateValue = null;
-        }
-
-        // 3. Prepare Payload
         const payload = {
             customerId: currentEditingId,
             date: document.getElementById('txnDate').value,
@@ -602,10 +599,8 @@
             status: statusVal
         };
 
-        // 4. Send Request
         let url = '/api/admin/add-transaction';
         let method = 'POST';
-
         if(currentEditingTxnId != null) {
             url = `/api/admin/update-transaction/${currentEditingTxnId}`;
             method = 'PUT';
@@ -617,23 +612,15 @@
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify(payload)
             });
-
             if(response.ok) {
                 alert(currentEditingTxnId ? "✔ Transaction Updated!" : "✔ Transaction Created!");
                 toggleTransactionForm();
                 loadCustomerHistory(currentEditingId);
-
-                // Refresh global table if looking at it
-                if(document.getElementById('transactions').classList.contains('active')) {
-                    loadGlobalTransactions();
-                }
-            } else {
-                alert("Failed to save.");
-            }
+                if(document.getElementById('transactions').classList.contains('active')) { loadGlobalTransactions(); }
+            } else { alert("Failed to save."); }
         } catch(e) { console.error(e); }
     }
 
-    // --- 6. TOGGLE FORM ---
     function toggleTransactionForm() {
         currentEditingTxnId = null;
         document.getElementById('formTitle').innerText = "New Bill Entry";
@@ -641,40 +628,53 @@
         document.getElementById('txnAmount').value = "";
         document.getElementById('txnDate').value = "";
         document.getElementById('txnPaymentDate').value = "";
-
         const form = document.getElementById('newTxnForm');
         form.style.display = form.style.display === 'none' ? 'block' : 'none';
     }
 
-    // --- 7. CREATE CUSTOMER (Updated to prevent duplicate popups) ---
 async function createCustomer() {
-    // 1. Find the button and disable it immediately to prevent double-clicks
     const btn = event.target.closest('button');
     if (btn) btn.disabled = true;
 
-    const data = {
-        name: document.getElementById('custName').value.trim(),
-        father: document.getElementById('custFather').value.trim(),
-        mobile: document.getElementById('custMobile').value.trim(),
-        aadhar: document.getElementById('custAadhar').value.trim(),
-        address: document.getElementById('custAddress').value.trim(),
-        plan: document.getElementById('custPlan').value
-    };
+    // Grab input field values cleanly
+    const rawUserId = document.getElementById('custUserId').value.trim();
+    const actualMobile = document.getElementById('custMobile').value.trim();
+    const fullName = document.getElementById('custName').value.trim();
+    const registrationDate = document.getElementById('custRegistrationDate').value;
 
-    // Basic Validation
-    if(!data.name || !data.mobile) {
-        alert("Please fill in Name and Mobile Number.");
+    // Strict validation ensuring no required parameters are blank
+    if(!fullName || !actualMobile || !rawUserId || !registrationDate) {
+        alert("❌ Missing Fields!\nPlease fill in Name, Mobile Number, Registration Date, and User ID.");
         if (btn) btn.disabled = false;
         return;
     }
 
-    // Mobile Regex Validation
+    // Validate actual smartphone phone formatting (10 digits, starts with 6-9)
     const mobileRegex = /^[6-9]\d{9}$/;
-    if (!mobileRegex.test(data.mobile)) {
+    if (!mobileRegex.test(actualMobile)) {
         alert("❌ Invalid Mobile Number!\n\n• Must be exactly 10 digits.\n• Must start with 6, 7, 8, or 9.");
         if (btn) btn.disabled = false;
         return;
     }
+
+    const data = {
+        fullName: fullName,
+        fatherName: document.getElementById('custFather').value.trim(),
+
+        // --- FIXED: Save the pure 10-digit mobile number for their login! ---
+        mobileNumber: actualMobile,
+
+        // --- FIXED: Keep the address perfectly clean without concatenating the phone number ---
+        address: document.getElementById('custAddress').value.trim(),
+
+
+        aadharNumber: document.getElementById('custAadhar').value.trim(),
+
+        email: document.getElementById('custEmail').value.trim(),
+        planId: 1,
+        registrationDate: registrationDate,
+        userId: parseInt(rawUserId, 10)
+    };
 
     try {
         const response = await fetch('/api/admin/add-customer', {
@@ -685,59 +685,48 @@ async function createCustomer() {
 
         if(response.ok) {
             const res = await response.json();
-
-            // Show the success alert
             alert("✅ SUCCESS!\nUser: " + res.username + "\nPass: " + res.generatedPassword);
 
-            // --- THE FIX: Clear inputs IMMEDIATELY so any accidental re-runs have no data ---
+            // Clear inputs immediately
             document.getElementById('custName').value = "";
             document.getElementById('custFather').value = "";
             document.getElementById('custMobile').value = "";
             document.getElementById('custAadhar').value = "";
             document.getElementById('custAddress').value = "";
+            document.getElementById('custRegistrationDate').value = "";
+            document.getElementById('custUserId').value = "";
 
-            // Refresh the table list automatically
             if (typeof loadCustomers === 'function') loadCustomers();
-
         } else {
-            // Handle specific error from backend (like "Customer already exists")
             const errorMsg = await response.text();
-            alert("❌ Failed: " + (errorMsg || "Mobile number likely exists."));
+            alert("❌ Failed: " + (errorMsg || "User ID or Username likely exists."));
         }
     } catch(e) {
         console.error(e);
         alert("❌ Connection Error: Could not reach the server.");
     } finally {
-        // Always re-enable the button so you can add another customer later
         if (btn) btn.disabled = false;
     }
 }
 
-    // --- 8. GLOBAL TRANSACTIONS (Sidebar) ---
     async function loadGlobalTransactions() {
         try {
             const response = await fetch('/api/admin/transactions');
             const transactions = await response.json();
             const tbody = document.getElementById('globalTransactionBody');
-
             if (transactions.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:20px; color:#666;">No transactions found.</td></tr>';
                 return;
             }
-
             tbody.innerHTML = '';
             transactions.forEach(txn => {
                 let displayName = txn.customerName || (txn.customer ? txn.customer.fullName : "Unknown");
-
                 let badgeClass = 'status-pending';
                 if (txn.status === 'Success') badgeClass = 'status-success';
                 else if (txn.status === 'Failed') badgeClass = 'status-failed';
 
-                // --- LOGIC FIX: If Status is NOT Success, hide the Payment Date ---
                 let displayPaymentDate = txn.paymentDate;
-                if(txn.status !== 'Success') {
-                    displayPaymentDate = null; // Force null so it shows ----/--/--
-                }
+                if(txn.status !== 'Success') { displayPaymentDate = null; }
 
                 const row = `<tr>
                         <td>${txn.date}</td>
@@ -754,15 +743,11 @@ async function createCustomer() {
         } catch(e) { console.error(e); }
     }
 
-    // --- 9. INQUIRY (LEADS) ---
- async function loadInquiries() {
+    async function loadInquiries() {
          try {
             const response = await fetch('/api/admin/inquiries');
             const inquiries = await response.json();
-
-            // --- FIX: SORT NEWEST FIRST (By ID Descending) ---
             inquiries.sort((a, b) => b.id - a.id);
-
             const tbody = document.getElementById('inquiryTableBody');
             tbody.innerHTML = '';
 
@@ -811,8 +796,12 @@ async function createCustomer() {
         } catch(e) { console.error(e); }
     }
 
-    // --- UTILS & HELPERS ---
-    function enableEdit() { document.querySelectorAll('#customerModal input, #customerModal select, #customerModal textarea').forEach(i => i.disabled = false); validateExpiryDate(); }
+    function enableEdit() {
+        document.querySelectorAll('#customerModal input, #customerModal select, #customerModal textarea').forEach(i => i.disabled = false);
+        validateExpiryDate();
+        // Enforce structural read-only block on primary tracking identifier indices
+       // document.getElementById('modalUserId').disabled = true;
+    }
     function disableEdit() { document.querySelectorAll('#customerModal input, #customerModal select, #customerModal textarea').forEach(i => i.disabled = true); document.querySelectorAll('#newTxnForm input, #newTxnForm select').forEach(i => i.disabled = false); }
     function closeModal() { document.getElementById('customerModal').style.display = 'none'; currentEditingId = null; }
     function logout() { if(confirm("Logout?")) window.location.href = "/logout"; }
@@ -824,24 +813,45 @@ async function createCustomer() {
     function formatAadhar(i) { let v = i.value.replace(/\D/g, '').substring(0, 12); let f = ''; for(let j=0; j<v.length; j++) { if(j>0 && j%4===0) f+=' '; f+=v[j]; } i.value = f; }
 
     async function saveChanges() {
-        if(!currentEditingId) return;
-        const data = {
-            name: document.getElementById('modalName').value,
-            fatherName: document.getElementById('modalFather').value,
-            mobile: document.getElementById('modalMobile').value,
-            plan: document.getElementById('modalPlan').value,
-            status: document.getElementById('modalStatus').value,
-            address: document.getElementById('modalAddress').value,
-            password: document.getElementById('modalPassword').value,
-            planPurchaseDate: convertToReadableDate(document.getElementById('modalPurchaseDate').value),
-            planExpiryDate: convertToReadableDate(document.getElementById('modalExpiryDate').value),
-            walletBalance: document.getElementById('modalWallet').value
-        };
-        try {
-            fetch(`/api/admin/update-customer/${currentEditingId}`, { method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data) })
-            .then(r => { if(r.ok) { alert("✔ Updated!"); disableEdit(); loadCustomers(); } else { alert("Failed"); }});
-        } catch(e) { console.error(e); }
-    }
+    if(!currentEditingId) return;
+
+    const data = {
+        name: document.getElementById('modalName').value,
+        fatherName: document.getElementById('modalFather').value,
+
+        // --- FIXED: Send the clean phone number back to the database ---
+        mobile: document.getElementById('modalMobile').value,
+
+        plan: document.getElementById('modalPlan').value,
+        status: document.getElementById('modalStatus').value,
+        address: document.getElementById('modalAddress').value,
+        email: document.getElementById('modalEmail').value.trim(),
+        password: document.getElementById('modalPassword').value,
+        planPurchaseDate: convertToReadableDate(document.getElementById('modalPurchaseDate').value),
+        planExpiryDate: convertToReadableDate(document.getElementById('modalExpiryDate').value),
+        walletBalance: document.getElementById('modalWallet').value,
+        registrationDate: document.getElementById('modalRegistrationDate').value,
+        userId: parseInt(document.getElementById('modalUserId').value, 10)
+    };
+
+    try {
+        fetch(`/api/admin/update-customer/${currentEditingId}`, {
+            method: 'PUT',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        })
+        .then(r => {
+            if(r.ok) {
+                alert("✔ Updated!");
+                disableEdit();
+                loadCustomers();
+                closeModal();
+            } else {
+                alert("Failed to save updates.");
+            }
+        });
+    } catch(e) { console.error(e); }
+}
 
     function deleteCustomer(id, name, mobile) {
         if (!confirm(`⚠️ Delete Customer?\nName: ${name}\nMobile: ${mobile}`)) return;
@@ -849,9 +859,30 @@ async function createCustomer() {
         .then(r => { if(r.ok) { alert("✔ Deleted!"); loadCustomers(); } else { alert("❌ Delete Failed"); }});
     }
 
-    function searchCustomers() { var input = document.getElementById("searchInput").value.toUpperCase(); var tr = document.getElementById("customerTableBody").getElementsByTagName("tr"); for (var i = 0; i < tr.length; i++) { var tdName = tr[i].getElementsByTagName("td")[1]; var tdMobile = tr[i].getElementsByTagName("td")[2]; if (tdName || tdMobile) { if ((tdName.textContent || tdName.innerText).toUpperCase().indexOf(input) > -1 || (tdMobile.textContent || tdMobile.innerText).indexOf(input) > -1) tr[i].style.display = ""; else tr[i].style.display = "none"; } } }
+function searchCustomers() {
+        var input = document.getElementById("searchInput").value.toUpperCase().trim();
+        var tr = document.getElementById("customerTableBody").getElementsByTagName("tr");
 
-    // --- 10. FILTER TRANSACTIONS (Search + Dropdown) ---
+        for (var i = 0; i < tr.length; i++) {
+            // Update table item cell location index arrays
+            var tdUserId = tr[i].getElementsByTagName("td")[1]; // User ID Column
+            var tdName   = tr[i].getElementsByTagName("td")[2]; // Name Column
+            var tdMobile = tr[i].getElementsByTagName("td")[3]; // Mobile Column
+
+            if (tdUserId || tdName || tdMobile) {
+                var txtUserId = tdUserId ? (tdUserId.textContent || tdUserId.innerText).toUpperCase() : "";
+                var txtName   = tdName ? (tdName.textContent || tdName.innerText).toUpperCase() : "";
+                var txtMobile = tdMobile ? (tdMobile.textContent || tdMobile.innerText).toUpperCase() : "";
+
+                // Matches row visibility if any target cell contains search letters
+                if (txtUserId.indexOf(input) > -1 || txtName.indexOf(input) > -1 || txtMobile.indexOf(input) > -1) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    }
     function filterTransactions() {
         var input = document.getElementById("txnSearchInput").value.toUpperCase();
         var statusFilter = document.getElementById("txnStatusFilter").value.toUpperCase();
@@ -876,16 +907,11 @@ async function createCustomer() {
 
                 var matchesStatus = (statusFilter === "ALL") || (txtStatus.toUpperCase().indexOf(statusFilter) > -1);
 
-                if (matchesSearch && matchesStatus) {
-                    tr[i].style.display = "";
-                } else {
-                    tr[i].style.display = "none";
-                }
+                if (matchesSearch && matchesStatus) { tr[i].style.display = ""; } else { tr[i].style.display = "none"; }
             }
         }
     }
 
-    // --- DATE VALIDATION ---
     function validateExpiryDate() {
         const pDateInput = document.getElementById('modalPurchaseDate');
         const eDateInput = document.getElementById('modalExpiryDate');
@@ -896,12 +922,9 @@ async function createCustomer() {
                 alert("⚠️ Expiry Date cannot be before Purchase Date!");
                 eDateInput.value = "";
             }
-        } else {
-            eDateInput.min = "";
-        }
+        } else { eDateInput.min = ""; }
     }
 
-    // --- SIDEBAR TOGGLE LOGIC ---
     function toggleSidebar() {
         const sidebar = document.getElementById('mySidebar');
         const backdrop = document.querySelector('.overlay-backdrop');
@@ -914,10 +937,7 @@ async function createCustomer() {
         }
     }
 
-    window.onload = function() {
-        loadCustomers();
-    }
+    window.onload = function() { loadCustomers(); }
 </script>
-
 </body>
 </html>

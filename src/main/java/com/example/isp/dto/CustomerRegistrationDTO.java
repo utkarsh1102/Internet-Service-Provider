@@ -2,6 +2,8 @@ package com.example.isp.dto;
 
 import lombok.Data;
 
+import java.time.LocalDate;
+
 
 public class CustomerRegistrationDTO {
     // Personal Details
@@ -17,6 +19,36 @@ public class CustomerRegistrationDTO {
     // First Payment
     private Double paidAmount;   // e.g., 3000.00
     private String paymentMode;  // "Cash"
+
+    private String email;
+
+    public LocalDate getRegistrationDate() {
+        return registrationDate;
+    }
+
+    public void setRegistrationDate(LocalDate registrationDate) {
+        this.registrationDate = registrationDate;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public Integer getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Integer userId) {
+        this.userId = userId;
+    }
+
+    // Add these below private String address;
+    private java.time.LocalDate registrationDate; // Handles the YYYY-MM-DD calendar string automatically
+    private Integer userId;
 
     public CustomerRegistrationDTO() {
     }

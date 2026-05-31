@@ -30,13 +30,16 @@ public class AdminController {
     @Autowired private TransactionRepository transactionRepository;
 
     @PostMapping("/add-customer")
-    public Map<String, String> addCustomer(@RequestBody Map<String, String> data) {
-        String name = data.get("name");
-        String mobile = data.get("mobile");
-        String father = data.get("father");
-        String aadhar = data.get("aadhar");
-        String address = data.get("address");
-        String plan = data.get("plan");
+    public Map<String, String> addCustomer(@RequestBody com.example.isp.dto.CustomerRegistrationDTO data) {
+        String name = data.getFullName();
+        String mobile = data.getMobileNumber();
+        String father = data.getFatherName();
+        String aadhar = data.getAadharNumber();
+        String address = data.getAddress();
+
+        // Grab the new fields from the incoming payload DTO
+        java.time.LocalDate registrationDate = data.getRegistrationDate();
+        Integer customUserId = data.getUserId();
 
         if (userRepository.findByUsername(mobile).isPresent()) {
             throw new RuntimeException("Customer already exists!");
@@ -59,19 +62,23 @@ public class AdminController {
         newCustomer.setMobileNumber(mobile);
         newCustomer.setAadharNumber(aadhar);
         newCustomer.setAddress(address);
-        newCustomer.setCurrentPlan(plan);
+
+        // Fallback safety logic if no specific plan string was sent from the front-end form
+        newCustomer.setCurrentPlan("New Installation");
         newCustomer.setStatus("Active");
         newCustomer.setUser(savedUser);
-
-        // --- THIS IS THE NEW LINE ---
         newCustomer.setPlainPassword(rawPassword);
+
+        // --- MAP THE NEW FIELDS TO THE ENTITY DATABASE COLUMNS ---
+        newCustomer.setRegistrationDate(registrationDate);
+        newCustomer.setPortalUserId(customUserId);
 
         customerRepository.save(newCustomer);
 
         return Map.of("message", "Success", "generatedPassword", rawPassword, "username", mobile);
     }
 
-    // --- 2. UPDATE CUSTOMER (Fixed to include Password) ---
+    // --- 2. UPDATE CUSTOMER (Fixed to include Password, Registration Date, and User ID) ---
     @PutMapping("/update-customer/{id}")
     public Customer updateCustomer(@PathVariable Long id, @RequestBody Map<String, String> data) {
         return customerRepository.findById(id).map(customer -> {
@@ -82,18 +89,34 @@ public class AdminController {
             customer.setCurrentPlan(data.get("plan"));
             customer.setStatus(data.get("status"));
             customer.setAddress(data.get("address"));
+            customer.setEmail(data.get("email"));
 
             // 2. Dates
             customer.setPlanPurchaseDate(data.get("planPurchaseDate"));
             customer.setPlanExpiryDate(data.get("planExpiryDate"));
 
-            // 3. NEW: Wallet Balance Logic
+            // --- SYNCED NEW FEATURE MAPS HERE ---
+            String regDateStr = data.get("registrationDate");
+            if (regDateStr != null && !regDateStr.isEmpty()) {
+                customer.setRegistrationDate(java.time.LocalDate.parse(regDateStr));
+            }
+
+            // Convert raw input object values safely to prevent null string mismatches
+            String userIdStr = String.valueOf(data.get("userId"));
+            if (userIdStr != null && !userIdStr.isEmpty() && !userIdStr.equals("null")) {
+                try {
+                    customer.setPortalUserId(Integer.parseInt(userIdStr));
+                } catch (NumberFormatException e) {
+                    System.err.println("Invalid custom user ID format on update: " + userIdStr);
+                }
+            }
+
+            // 3. Wallet Balance Logic
             String balanceStr = data.get("walletBalance");
             if (balanceStr != null && !balanceStr.isEmpty()) {
                 try {
                     customer.setWalletBalance(Double.parseDouble(balanceStr));
                 } catch (NumberFormatException e) {
-                    // If invalid number, ignore or set to 0
                     System.err.println("Invalid wallet balance format: " + balanceStr);
                 }
             }
@@ -113,43 +136,25 @@ public class AdminController {
         }).orElseThrow(() -> new RuntimeException("Customer not found"));
     }
 
-//    // --- 3. DELETE CUSTOMER ---
-//    @DeleteMapping("/delete-customer/{id}")
-//    public Map<String, String> deleteCustomer(@PathVariable Long id) {
-//        Customer customer = customerRepository.findById(id).orElseThrow(() -> new RuntimeException("Not found"));
-//        User linkedUser = customer.getUser();
-//        customerRepository.delete(customer);
-//        if (linkedUser != null) userRepository.delete(linkedUser);
-//        return Map.of("message", "Deleted");
-//    }
-
     // --- 3. DELETE CUSTOMER (Safe Delete) ---
     @DeleteMapping("/delete-customer/{id}")
     public Map<String, String> deleteCustomer(@PathVariable Long id) {
         Customer customer = customerRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Customer Not found"));
 
-        // 1. Find all transactions for this customer
         List<com.example.isp.model.Transaction> transactions = transactionRepository.findByCustomerIdOrderByDateDesc(id);
 
-        // 2. Unlink transactions (Save the Name, Remove the ID)
         for (com.example.isp.model.Transaction txn : transactions) {
-            // Save the name permanently if it's not already there
             if (txn.getCustomerName() == null || txn.getCustomerName().isEmpty()) {
                 txn.setCustomerName(customer.getFullName());
             }
-            // Remove the link to the customer table
             txn.setCustomer(null);
-
             transactionRepository.save(txn);
         }
 
-        // 3. Now it is safe to delete the customer
         customerRepository.delete(customer);
-
         return Map.of("message", "Deleted Successfully");
     }
-
 
     // --- GETTERS ---
     @GetMapping("/customers")
@@ -174,7 +179,7 @@ public class AdminController {
     @PutMapping("/update-inquiry/{id}")
     public Inquiry updateInquiryStatus(@PathVariable Long id, @RequestBody Map<String, String> data) {
         return inquiryRepository.findById(id).map(inquiry -> {
-            inquiry.setStatus(data.get("status")); // Set "Closed" or "Open"
+            inquiry.setStatus(data.get("status"));
             return inquiryRepository.save(inquiry);
         }).orElseThrow(() -> new RuntimeException("Inquiry not found"));
     }
@@ -189,7 +194,6 @@ public class AdminController {
     // --- 6. Get Transaction
     @GetMapping("/transactions")
     public List<com.example.isp.model.Transaction> getAllTransactions() {
-        // This will return an empty list [] for now, which is exactly what you want
         return transactionRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
     }
 
@@ -199,30 +203,22 @@ public class AdminController {
         return transactionRepository.findByCustomerIdOrderByDateDesc(customerId);
     }
 
-
-// --- 8. ADD MANUAL TRANSACTION (Corrected) ---
+    // --- 8. ADD MANUAL TRANSACTION ---
     @PostMapping("/add-transaction")
     public com.example.isp.model.Transaction addTransaction(@RequestBody Map<String, Object> data) {
-        // 1. Find Customer
         Long customerId = Long.valueOf(data.get("customerId").toString());
         Customer customer = customerRepository.findById(customerId)
                 .orElseThrow(() -> new RuntimeException("Customer not found"));
 
-        // 2. Create Transaction Object
         com.example.isp.model.Transaction txn = new com.example.isp.model.Transaction();
         txn.setTransactionId("TXN" + System.currentTimeMillis());
         txn.setCustomer(customer);
         txn.setCustomerName(customer.getFullName());
         txn.setDescription((String) data.get("description"));
-
-        // 3. Handle Amount
         txn.setAmount(Double.valueOf(data.get("amount").toString()));
-
-        // 4. Handle Type & Status
         txn.setType((String) data.get("type"));
         txn.setStatus((String) data.get("status"));
 
-        // 5. Handle Activation Date (Parse "YYYY-MM-DD")
         String dateStr = (String) data.get("date");
         if (dateStr != null && !dateStr.isEmpty()) {
             txn.setDate(java.time.LocalDate.parse(dateStr));
@@ -230,31 +226,26 @@ public class AdminController {
             txn.setDate(java.time.LocalDate.now());
         }
 
-        // 6. Handle Payment Date (NEW FIELD)
         String payDateStr = (String) data.get("paymentDate");
         if (payDateStr != null && !payDateStr.isEmpty()) {
             txn.setPaymentDate(java.time.LocalDate.parse(payDateStr));
         } else {
-            // Optional: Default to today if empty, or leave null
             txn.setPaymentDate(java.time.LocalDate.now());
         }
 
         return transactionRepository.save(txn);
     }
 
-    // --- UPDATE TRANSACTION (Corrected) ---
+    // --- UPDATE TRANSACTION ---
     @PutMapping("/update-transaction/{txnId}")
     public Transaction updateTransaction(@PathVariable Long txnId, @RequestBody Map<String, String> payload) {
         return transactionRepository.findById(txnId).map(txn -> {
-
-            // Existing Fields
             txn.setDate(java.time.LocalDate.parse(payload.get("date")));
             txn.setType(payload.get("type"));
             txn.setDescription(payload.get("description"));
             txn.setAmount(Double.parseDouble(payload.get("amount")));
             txn.setStatus(payload.get("status"));
 
-            // --- NEW: Update Payment Date ---
             String payDateStr = payload.get("paymentDate");
             if(payDateStr != null && !payDateStr.isEmpty()) {
                 txn.setPaymentDate(java.time.LocalDate.parse(payDateStr));
@@ -263,6 +254,4 @@ public class AdminController {
             return transactionRepository.save(txn);
         }).orElseThrow(() -> new RuntimeException("Transaction not found"));
     }
-
-
 }

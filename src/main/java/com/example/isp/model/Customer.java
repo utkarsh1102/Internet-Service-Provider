@@ -2,6 +2,8 @@ package com.example.isp.model;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
+
 @Entity
 @Table(name = "customers")
 public class Customer {
@@ -19,6 +21,7 @@ public class Customer {
     private String fatherName;
     private String mobileNumber;
     private String aadharNumber;
+    private String email;
 
 
     private String address;
@@ -44,6 +47,39 @@ public class Customer {
 
     private String planPurchaseDate; // e.g., "2023-01-15"
     private String planExpiryDate;   // e.g., "2023-02-15"
+
+    // --- NEW FEATURES ADDED HERE ---
+    @Column(name = "registration_date")
+    private java.time.LocalDate registrationDate; // Maps cleanly to your front-end date calendar string
+
+    @Column(name = "portal_user_id", unique = true)
+    private Integer portalUserId;                 // Enforces unique integer format for tracking IDs
+
+    public LocalDate getRegistrationDate() {
+        return registrationDate;
+    }
+
+    public void setRegistrationDate(LocalDate registrationDate) {
+        this.registrationDate = registrationDate;
+    }
+
+    public Integer getPortalUserId() {
+        return portalUserId;
+    }
+
+
+
+    public void setPortalUserId(Integer portalUserId) {
+        this.portalUserId = portalUserId;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
     // Getters and Setters
     public String getPlanPurchaseDate() { return planPurchaseDate; }
