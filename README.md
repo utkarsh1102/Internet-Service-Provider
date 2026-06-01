@@ -54,7 +54,7 @@ mvn spring-boot:run
 Alternatively, run the InternetServiceProviderApplication.java main class directly from your IDE.
 
 Access the Application:
-Open your browser and navigate to: http://localhost:8080
+Open your browser and navigate to: https://dwns.in/
 
 📦 Deployment (Production)
 This application is designed to be deployed as a standalone executable JAR file on a Linux VPS.
